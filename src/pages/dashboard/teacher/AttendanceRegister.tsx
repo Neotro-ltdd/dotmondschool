@@ -15,6 +15,10 @@ import {
   XSquare,
   Save,
   AlertCircle,
+  Lock,
+  Unlock,
+  ShieldCheck,
+  X,
 } from 'lucide-react';
 import './TeacherAcademics.css';
 import '../students/Students.css';
@@ -60,6 +64,11 @@ export default function AttendanceRegister() {
   const [error, setError] = useState<string | null>(null);
 
   const [date, setDate] = useState<string>(new Date().toISOString().split('T')[0]);
+  const [isManualAuthorized, setIsManualAuthorized] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authPassword, setAuthPassword] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const isSuperUser = [
     'SuperAdmin',
@@ -136,12 +145,35 @@ export default function AttendanceRegister() {
     }
   }, [selectedClass, date]);
 
+  // Authorize Manual Attendance with Teacher Password
+  const handleAuthorizeManualAttendance = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authPassword.trim()) {
+      setAuthError('Please enter your password.');
+      return;
+    }
+    try {
+      setAuthLoading(true);
+      setAuthError(null);
+      await api.post('/academics/attendance/authorize-manual', { password: authPassword });
+      setIsManualAuthorized(true);
+      setShowAuthModal(false);
+      setAuthPassword('');
+    } catch (err: any) {
+      setAuthError(err.response?.data?.message || err.message || 'Invalid password.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
   // Bulk Status Handlers
   const handleMarkAllPresent = () => {
+    if (!isManualAuthorized) return;
     setAttendance((prev) => prev.map((a) => ({ ...a, status: 'Present' })));
   };
 
   const handleMarkAllAbsent = () => {
+    if (!isManualAuthorized) return;
     setAttendance((prev) => prev.map((a) => ({ ...a, status: 'Absent' })));
   };
 
@@ -149,6 +181,7 @@ export default function AttendanceRegister() {
     studentId: string,
     status: 'Present' | 'Absent' | 'Late' | 'Excused',
   ) => {
+    if (!isManualAuthorized) return;
     setAttendance((prev) => prev.map((a) => (a.studentId === studentId ? { ...a, status } : a)));
   };
 
@@ -455,14 +488,39 @@ export default function AttendanceRegister() {
           </div>
         </div>
 
-        {/* BULK ACTIONS & SAVE BUTTON */}
+        {/* BULK ACTIONS, AUTHORIZE & SAVE BUTTON */}
         <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          {!isManualAuthorized ? (
+            <button
+              type="button"
+              className="btn-submit-scores"
+              style={{ background: '#0F172A' }}
+              onClick={() => {
+                setAuthError(null);
+                setAuthPassword('');
+                setShowAuthModal(true);
+              }}
+            >
+              <Lock size={16} /> Authorize Manual Attendance
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-save-draft"
+              style={{ borderColor: '#10B981', color: '#047857', background: '#ECFDF5' }}
+              onClick={() => setIsManualAuthorized(false)}
+              title="Click to lock manual attendance editing"
+            >
+              <Unlock size={16} /> Editing Authorized (Lock)
+            </button>
+          )}
+
           <button
             type="button"
             className="btn-save-draft"
             onClick={handleMarkAllPresent}
-            title="Set all students to Present status"
-            disabled={attendance.length === 0}
+            title={isManualAuthorized ? 'Set all students to Present status' : 'Authorize manual attendance first'}
+            disabled={!isManualAuthorized || attendance.length === 0}
           >
             <CheckCheck size={16} style={{ color: '#10B981' }} /> Mark All Present
           </button>
@@ -471,8 +529,8 @@ export default function AttendanceRegister() {
             type="button"
             className="btn-save-draft"
             onClick={handleMarkAllAbsent}
-            title="Set all students to Absent status"
-            disabled={attendance.length === 0}
+            title={isManualAuthorized ? 'Set all students to Absent status' : 'Authorize manual attendance first'}
+            disabled={!isManualAuthorized || attendance.length === 0}
           >
             <XSquare size={16} style={{ color: '#EF4444' }} /> Mark All Absent
           </button>
@@ -481,7 +539,7 @@ export default function AttendanceRegister() {
             type="button"
             className="btn-submit-scores"
             onClick={handleSaveAttendance}
-            disabled={saving || attendance.length === 0}
+            disabled={!isManualAuthorized || saving || attendance.length === 0}
           >
             <Save size={16} /> {saving ? 'Syncing...' : 'Save Register'}
           </button>
@@ -626,11 +684,12 @@ export default function AttendanceRegister() {
                       </span>
                     </td>
                     <td style={{ textAlign: 'right' }}>
-                      <div className="att-toggle-group">
+                      <div className="att-toggle-group" style={{ opacity: isManualAuthorized ? 1 : 0.55 }}>
                         <button
                           type="button"
                           className={`att-toggle-btn Present ${student.status === 'Present' ? 'active' : ''}`}
                           onClick={() => handleStatusChange(student.studentId, 'Present')}
+                          disabled={!isManualAuthorized}
                         >
                           Present
                         </button>
@@ -638,6 +697,7 @@ export default function AttendanceRegister() {
                           type="button"
                           className={`att-toggle-btn Absent ${student.status === 'Absent' ? 'active' : ''}`}
                           onClick={() => handleStatusChange(student.studentId, 'Absent')}
+                          disabled={!isManualAuthorized}
                         >
                           Absent
                         </button>
@@ -645,6 +705,7 @@ export default function AttendanceRegister() {
                           type="button"
                           className={`att-toggle-btn Late ${student.status === 'Late' ? 'active' : ''}`}
                           onClick={() => handleStatusChange(student.studentId, 'Late')}
+                          disabled={!isManualAuthorized}
                         >
                           Late
                         </button>
@@ -652,6 +713,7 @@ export default function AttendanceRegister() {
                           type="button"
                           className={`att-toggle-btn Excused ${student.status === 'Excused' ? 'active' : ''}`}
                           onClick={() => handleStatusChange(student.studentId, 'Excused')}
+                          disabled={!isManualAuthorized}
                         >
                           Excused
                         </button>
@@ -672,12 +734,101 @@ export default function AttendanceRegister() {
             type="button"
             className="btn-submit-scores"
             onClick={handleSaveAttendance}
-            disabled={saving || attendance.length === 0}
+            disabled={!isManualAuthorized || saving || attendance.length === 0}
           >
             <Save size={16} /> {saving ? 'Syncing...' : 'Save & Sync Register'}
           </button>
         </div>
       </div>
+
+      {/* AUTHORIZE MANUAL ATTENDANCE MODAL */}
+      {showAuthModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '1rem',
+          }}
+        >
+          <div
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '16px',
+              width: '100%',
+              maxWidth: '420px',
+              padding: '1.5rem',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.15)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0F172A' }}>
+                <ShieldCheck size={20} style={{ color: '#2563EB' }} />
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700 }}>Authorize Manual Attendance</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAuthModal(false)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '1rem', lineHeight: 1.5 }}>
+              Enter your teacher account password to unlock manual attendance editing for this class.
+            </p>
+
+            <form onSubmit={handleAuthorizeManualAttendance}>
+              <input
+                type="password"
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
+                placeholder="Enter your password"
+                autoFocus
+                style={{
+                  width: '100%',
+                  padding: '0.65rem 0.85rem',
+                  borderRadius: '10px',
+                  border: '1.5px solid #CBD5E1',
+                  fontSize: '0.95rem',
+                  marginBottom: '0.75rem',
+                  outline: 'none',
+                }}
+              />
+
+              {authError && (
+                <div style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.75rem' }}>
+                  {authError}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', marginTop: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="btn-save-draft"
+                  onClick={() => setShowAuthModal(false)}
+                  disabled={authLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn-submit-scores"
+                  disabled={authLoading}
+                >
+                  {authLoading ? 'Verifying...' : 'Unlock Editing'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

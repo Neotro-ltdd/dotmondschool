@@ -291,7 +291,7 @@ export default function Sidebar({
                   <span className="nav-icon-box">
                     <Calendar size={18} />
                   </span>
-                  Attendance Register
+                  Class Attendance
                 </NavLink>
                 <NavLink
                   to="/dashboard/teacher/assessment"
