@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, RotateCcw, ChevronDown, Send, Copy, Check } from 'lucide-react';
 import { askAiAssistant } from '../../services/api';
+import { useTenant } from '../../context/TenantContext';
 import './AiChatbot.css';
 
 export interface AiContextItem {
@@ -36,8 +37,20 @@ const QUICK_PROMPTS = [
 ];
 
 export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) => {
+  const { schoolName, logoUrl, primaryColor } = useTenant();
+  const shortSchoolName = schoolName.replace(/\s+School$/i, '').trim() || schoolName;
+  const assistantName = `${shortSchoolName} Assistant`;
+  const accentColor = primaryColor || '#10b981';
+
+  const welcomeMessage: ChatMessage = {
+    id: 'welcome',
+    sender: 'ai',
+    text: `Hello! I am ${assistantName}.\n\nClick a quick prompt below or ask any question about attendance, report cards, student records, or school operations.`,
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  };
+
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_WELCOME]);
+  const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -50,7 +63,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
   const handleClearChat = () => {
     setMessages([
       {
-        ...INITIAL_WELCOME,
+        ...welcomeMessage,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
     ]);
@@ -125,35 +138,51 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
       <button
         type="button"
         className="ai-trigger-btn"
+        style={{ '--ai-accent': accentColor, borderColor: accentColor } as React.CSSProperties}
         onClick={() => setIsOpen(true)}
-        aria-label="Open Neotro AI Assistant"
+        aria-label={`Open ${assistantName}`}
       >
-        <div className="ai-trigger-icon-wrap">
-          <Sparkles size={18} />
-          <span className="ai-status-dot" />
+        <div className="ai-trigger-icon-wrap" style={{ background: `${accentColor}22`, color: accentColor }}>
+          {logoUrl ? (
+            <img src={logoUrl} alt={schoolName} className="ai-brand-logo" />
+          ) : (
+            <Sparkles size={18} />
+          )}
+          <span className="ai-status-dot" style={{ background: accentColor }} />
         </div>
         <div>
-          <div className="ai-trigger-title">Neotro AI</div>
-          <div className="ai-trigger-subtitle">Gemini School Assistant</div>
+          <div className="ai-trigger-title">{assistantName}</div>
+          <div className="ai-trigger-subtitle">{schoolName}</div>
         </div>
       </button>
     );
   }
 
   return (
-    <div className="ai-drawer" role="dialog" aria-label="Neotro AI Assistant">
+    <div
+      className="ai-drawer"
+      style={{ '--ai-accent': accentColor } as React.CSSProperties}
+      role="dialog"
+      aria-label={assistantName}
+    >
       {/* Header */}
       <div className="ai-header">
         <div className="ai-header-left">
-          <div className="ai-header-badge">
-            <Sparkles size={17} />
+          <div className="ai-header-badge" style={{ background: `${accentColor}22`, color: accentColor }}>
+            {logoUrl ? (
+              <img src={logoUrl} alt={schoolName} className="ai-brand-logo" />
+            ) : (
+              <Sparkles size={17} />
+            )}
           </div>
           <div>
             <div className="ai-header-title-row">
-              <span className="ai-header-title">Neotro AI</span>
-              <span className="ai-live-pill">Gemini Live</span>
+              <span className="ai-header-title">{assistantName}</span>
+              <span className="ai-live-pill" style={{ background: `${accentColor}22`, color: accentColor, borderColor: `${accentColor}55` }}>
+                Live
+              </span>
             </div>
-            <div className="ai-header-subtitle">Context-aware SRMS Assistant</div>
+            <div className="ai-header-subtitle">{schoolName}</div>
           </div>
         </div>
 
@@ -240,8 +269,8 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
 
         {loading && (
           <div className="ai-loading-row">
-            <Sparkles size={15} className="ai-spin" />
-            <span>Neotro AI is thinking...</span>
+            <Sparkles size={15} className="ai-spin" style={{ color: accentColor }} />
+            <span>{assistantName} is thinking...</span>
           </div>
         )}
         <div ref={messagesEndRef} />
@@ -275,7 +304,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
               handleSend();
             }
           }}
-          placeholder="Ask Neotro AI anything..."
+          placeholder={`Ask ${assistantName} anything...`}
           disabled={loading}
         />
         <button

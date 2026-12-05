@@ -220,9 +220,16 @@
   margin-top: 2px;
 }
 
+.ai-brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 .ai-bubble-user {
   max-width: 82%;
-  background: #059669;
+  background: var(--ai-accent, #059669);
   color: #ffffff;
   padding: 10px 13px;
   border-radius: 14px;
@@ -361,7 +368,7 @@
 }
 
 .ai-send-btn {
-  background: #059669;
+  background: var(--ai-accent, #059669);
   color: #ffffff;
   border: none;
   border-radius: 10px;
