@@ -135,7 +135,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
     }
   };
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !window.location.pathname.startsWith('/dashboard')) {
     return null;
   }
 
