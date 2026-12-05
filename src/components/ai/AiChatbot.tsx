@@ -1,0 +1,293 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Sparkles, RotateCcw, ChevronDown, Send, Copy, Check } from 'lucide-react';
+import { askAiAssistant } from '../../services/api';
+import './AiChatbot.css';
+
+export interface AiContextItem {
+  entityType: string;
+  entityName: string;
+  contextSummary: string;
+}
+
+interface ChatMessage {
+  id: string;
+  sender: 'user' | 'ai';
+  text: string;
+  timestamp: string;
+  isError?: boolean;
+}
+
+interface AiChatbotProps {
+  currentContext?: AiContextItem | null;
+}
+
+const INITIAL_WELCOME: ChatMessage = {
+  id: 'welcome',
+  sender: 'ai',
+  text: 'Hello! I am Neotro AI, your School Management Assistant.\n\nClick a quick prompt below or ask any question about attendance, report cards, student records, or school operations.',
+  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+};
+
+const QUICK_PROMPTS = [
+  'How do I authorize manual class attendance?',
+  'Why is a student report card missing scores?',
+  'How does ID card gate clocking work?',
+  'How do I configure a holiday in Term Setup?',
+];
+
+export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_WELCOME]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
+
+  const handleClearChat = () => {
+    setMessages([
+      {
+        ...INITIAL_WELCOME,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      },
+    ]);
+    setInput('');
+  };
+
+  const handleClose = () => {
+    setIsOpen(false);
+    handleClearChat();
+  };
+
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
+  const handleSend = async (promptOverride?: string) => {
+    const question = (promptOverride ?? input).trim();
+    if (!question || loading) return;
+
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}`,
+      sender: 'user',
+      text: question,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    if (!promptOverride) setInput('');
+    setLoading(true);
+
+    try {
+      const explanation = await askAiAssistant({
+        entityType: currentContext?.entityType ?? 'General',
+        entityName: currentContext?.entityName ?? 'School Workspace',
+        contextSummary: currentContext?.contextSummary ?? 'No specific record selected.',
+        userQuestion: question,
+      });
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          sender: 'ai',
+          text: explanation,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
+    } catch (err: any) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `e-${Date.now()}`,
+          sender: 'ai',
+          text: err?.message || 'Unable to reach Neotro AI right now. Please try again.',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isError: true,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!isOpen) {
+    return (
+      <button
+        type="button"
+        className="ai-trigger-btn"
+        onClick={() => setIsOpen(true)}
+        aria-label="Open Neotro AI Assistant"
+      >
+        <div className="ai-trigger-icon-wrap">
+          <Sparkles size={18} />
+          <span className="ai-status-dot" />
+        </div>
+        <div>
+          <div className="ai-trigger-title">Neotro AI</div>
+          <div className="ai-trigger-subtitle">Gemini School Assistant</div>
+        </div>
+      </button>
+    );
+  }
+
+  return (
+    <div className="ai-drawer" role="dialog" aria-label="Neotro AI Assistant">
+      {/* Header */}
+      <div className="ai-header">
+        <div className="ai-header-left">
+          <div className="ai-header-badge">
+            <Sparkles size={17} />
+          </div>
+          <div>
+            <div className="ai-header-title-row">
+              <span className="ai-header-title">Neotro AI</span>
+              <span className="ai-live-pill">Gemini Live</span>
+            </div>
+            <div className="ai-header-subtitle">Context-aware SRMS Assistant</div>
+          </div>
+        </div>
+
+        <div className="ai-header-actions">
+          <button
+            type="button"
+            className="ai-icon-btn"
+            onClick={handleClearChat}
+            title="Clear Chat"
+            aria-label="Clear Chat"
+          >
+            <RotateCcw size={16} />
+          </button>
+          <button
+            type="button"
+            className="ai-icon-btn"
+            onClick={handleClose}
+            title="Close"
+            aria-label="Close"
+          >
+            <ChevronDown size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Context Banner */}
+      {currentContext && (
+        <div className="ai-context-banner">
+          <span className="ai-context-label">
+            Context: <strong>{currentContext.entityName}</strong>
+          </span>
+          <button
+            type="button"
+            className="ai-context-btn"
+            onClick={() => handleSend(`Analyze ${currentContext.entityName} (${currentContext.entityType})`)}
+            disabled={loading}
+          >
+            Analyze {currentContext.entityType}
+          </button>
+        </div>
+      )}
+
+      {/* Message List */}
+      <div className="ai-messages">
+        {messages.map((msg) =>
+          msg.sender === 'user' ? (
+            <div key={msg.id} className="ai-msg-row-user">
+              <div className="ai-bubble-user">
+                <div>{msg.text}</div>
+                <div className="ai-msg-meta-user">{msg.timestamp}</div>
+              </div>
+            </div>
+          ) : (
+            <div key={msg.id} className="ai-msg-row-ai">
+              <div className="ai-avatar">
+                <Sparkles size={14} />
+              </div>
+              <div className={`ai-bubble-ai ${msg.isError ? 'ai-bubble-error' : ''}`}>
+                <div>{msg.text}</div>
+                <div className="ai-msg-meta">
+                  <span>{msg.timestamp}</span>
+                  {!msg.isError && (
+                    <button
+                      type="button"
+                      className="ai-copy-btn"
+                      onClick={() => handleCopy(msg.id, msg.text)}
+                    >
+                      {copiedId === msg.id ? (
+                        <>
+                          <Check size={11} /> Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={11} /> Copy
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ),
+        )}
+
+        {loading && (
+          <div className="ai-loading-row">
+            <Sparkles size={15} className="ai-spin" />
+            <span>Neotro AI is thinking...</span>
+          </div>
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Quick Prompt Chips */}
+      <div className="ai-chips-row">
+        {QUICK_PROMPTS.map((prompt) => (
+          <button
+            key={prompt}
+            type="button"
+            className="ai-chip"
+            onClick={() => handleSend(prompt)}
+            disabled={loading}
+          >
+            {prompt}
+          </button>
+        ))}
+      </div>
+
+      {/* Input Bar */}
+      <div className="ai-input-bar">
+        <input
+          type="text"
+          className="ai-input"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleSend();
+            }
+          }}
+          placeholder="Ask Neotro AI anything..."
+          disabled={loading}
+        />
+        <button
+          type="button"
+          className="ai-send-btn"
+          onClick={() => handleSend()}
+          disabled={loading || !input.trim()}
+          aria-label="Send message"
+        >
+          <Send size={16} />
+        </button>
+      </div>
+    </div>
+  );
+};

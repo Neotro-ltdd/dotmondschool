@@ -289,3 +289,21 @@ export async function downloadReportCardPdf(
   a.remove();
   window.URL.revokeObjectURL(url);
 }
+
+export interface AskAiAssistantParams {
+  entityType?: string;
+  entityName?: string;
+  contextSummary?: string;
+  userQuestion: string;
+}
+
+export async function askAiAssistant(params: AskAiAssistantParams): Promise<string> {
+  const response = await api.post('/v1/aidiagnostics/explain', params);
+  if (response?.success && response?.data?.explanation) {
+    return response.data.explanation;
+  }
+  if (response?.data?.explanation) {
+    return response.data.explanation;
+  }
+  throw new Error(response?.message || 'Failed to get AI response.');
+}

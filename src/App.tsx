@@ -73,6 +73,7 @@ import ProfileSettings from './pages/dashboard/ProfileSettings';
 import PublicParentIntakeForm from './pages/public/PublicParentIntakeForm';
 import ParentIntakePage from './pages/dashboard/admissions/ParentIntakePage';
 import { OfflineIndicator } from './components/pwa/OfflineIndicator';
+import { AiChatbot } from './components/ai/AiChatbot';
 import { InstallAppPrompt } from './components/pwa/InstallAppPrompt';
 import { PwaUpdateBanner } from './components/pwa/PwaUpdateBanner';
 import { PWAProvider } from './context/PWAContext';
@@ -211,6 +212,7 @@ function App() {
         </AuthProvider>
       </TenantProvider>
       <InstallAppPrompt />
+      <AiChatbot />
     </ThemeProvider>
     </PWAProvider>
   );
