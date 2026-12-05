@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, RotateCcw, ChevronDown, Send, Copy, Check } from 'lucide-react';
 import { askAiAssistant } from '../../services/api';
 import { useTenant } from '../../context/TenantContext';
+import { useAuth } from '../../context/AuthContext';
 import './AiChatbot.css';
 
 export interface AiContextItem {
@@ -37,6 +38,7 @@ const QUICK_PROMPTS = [
 ];
 
 export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) => {
+  const { isAuthenticated } = useAuth();
   const { schoolName, logoUrl, primaryColor } = useTenant();
   const shortSchoolName = schoolName.replace(/\s+School$/i, '').trim() || schoolName;
   const assistantName = `${shortSchoolName} Assistant`;
@@ -132,6 +134,10 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
       setLoading(false);
     }
   };
+
+  if (!isAuthenticated) {
+    return null;
+  }
 
   if (!isOpen) {
     return (

@@ -209,10 +209,10 @@ function App() {
               </BrowserRouter>
             </DialogProvider>
           </BranchProvider>
+          <AiChatbot />
         </AuthProvider>
       </TenantProvider>
       <InstallAppPrompt />
-      <AiChatbot />
     </ThemeProvider>
     </PWAProvider>
   );
