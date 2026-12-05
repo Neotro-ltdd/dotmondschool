@@ -237,8 +237,12 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ currentContext = null }) =
             </div>
           ) : (
             <div key={msg.id} className="ai-msg-row-ai">
-              <div className="ai-avatar">
-                <Sparkles size={14} />
+              <div className="ai-avatar" style={{ background: `${accentColor}22`, color: accentColor }}>
+                {logoUrl ? (
+                  <img src={logoUrl} alt={schoolName} className="ai-brand-logo" style={{ width: 18, height: 18 }} />
+                ) : (
+                  <Sparkles size={14} />
+                )}
               </div>
               <div className={`ai-bubble-ai ${msg.isError ? 'ai-bubble-error' : ''}`}>
                 <div>{msg.text}</div>
