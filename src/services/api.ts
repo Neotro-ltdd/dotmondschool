@@ -95,10 +95,11 @@ async function handleResponse(response: Response) {
       localStorage.removeItem('srms_user');
       // If we are not already on the login page, set auth error and redirect
       if (!window.location.pathname.includes('/login')) {
-        sessionStorage.setItem(
-          'srms_auth_error',
-          message || 'Session expired or authorization failed. Please log in again.',
-        );
+        const sessionExpiredMsg =
+          !message || message === 'An error occurred'
+            ? 'Your session has expired. Please log in again.'
+            : message;
+        sessionStorage.setItem('srms_auth_error', sessionExpiredMsg);
         window.location.href = '/login';
       }
     }
