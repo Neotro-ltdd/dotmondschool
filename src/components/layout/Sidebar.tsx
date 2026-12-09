@@ -697,6 +697,16 @@ export default function Sidebar({
                             {userRole === 'Chairman' ? 'View Results' : 'Review Results'}
                           </NavLink>
                         )}
+                        {(hasPermission('results.entry') || hasPermission('results.compile') || hasPermission('results.approve')) && (
+                          <NavLink
+                            to="/dashboard/operations/scoresheets"
+                            className={({ isActive }) =>
+                              `nav-item submenu-item ${isActive ? 'active' : ''}`
+                            }
+                          >
+                            Scoresheets
+                          </NavLink>
+                        )}
                       </div>
                     )}
                   </div>
