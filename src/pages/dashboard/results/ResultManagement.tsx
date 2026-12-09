@@ -31,6 +31,7 @@ interface SubjectStatus {
   subjectId: string;
   subjectName: string;
   isSubmitted: boolean;
+  hasAnySubmitted?: boolean;
   totalStudents: number;
   scoresEntered: number;
 }
@@ -555,10 +556,14 @@ export default function ResultManagement() {
                               color: sub.isSubmitted ? '#047857' : '#B45309',
                             }}
                           >
-                            {sub.isSubmitted ? 'Submitted & Locked' : 'Scores Open'}
+                            {sub.isSubmitted
+                              ? 'Submitted & Locked'
+                              : sub.hasAnySubmitted
+                                ? 'Partially Submitted'
+                                : 'Scores Open'}
                           </span>
 
-                          {sub.isSubmitted ? (
+                          {sub.isSubmitted || sub.hasAnySubmitted ? (
                             <button
                               className="btn-lock-toggle"
                               onClick={() => handleUnlockSubject(sub.subjectId, sub.subjectName)}
