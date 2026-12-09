@@ -638,12 +638,14 @@ export default function ContinuousAssessment() {
                 >
                   📝 {isNurseryPrimary ? 'Exam / Total Scores' : 'Terminal Exam Scores'}
                 </button>
-                <button
-                  className={`tab-btn ${activeTab === 'compile' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('compile')}
-                >
-                  ⚙️ Review & Compute Results
-                </button>
+                {(selectedClass?.isClassTeacher || isDeveloperMode) && (
+                  <button
+                    className={`tab-btn ${activeTab === 'compile' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('compile')}
+                  >
+                    ⚙️ Review & Compute Results
+                  </button>
+                )}
               </div>
 
               {/* SUBJECT SELECTOR CHIPS FOR CA & EXAM TABS */}
