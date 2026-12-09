@@ -1172,7 +1172,10 @@ export default function Teachers() {
                       <input
                         type="checkbox"
                         value={roleItem.id}
-                        checked={formData.role.includes(roleItem.id)}
+                        checked={formData.role
+                          .split(',')
+                          .map((r) => r.trim())
+                          .includes(roleItem.id)}
                         onChange={(e) => {
                           const currentRoles = formData.role
                             ? formData.role.split(',').map((r) => r.trim())
