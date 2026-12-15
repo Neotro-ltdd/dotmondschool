@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { TenantProvider } from './context/TenantContext';
@@ -16,64 +16,65 @@ import {
 } from './pages/public';
 import { DotmondLogin as Login, NeotroLogin, DotmondChangePassword as ChangePassword, NeotroChangePassword, MasterLogin } from './pages/auth';
 import DashboardLayout from './components/layout/DashboardLayout';
-import Overview from './pages/dashboard/Overview';
-import SchoolConfig from './pages/dashboard/settings/SchoolConfig';
-import Classes from './pages/dashboard/academics/Classes';
-import Subjects from './pages/dashboard/academics/Subjects';
-import Teachers from './pages/dashboard/teachers/Teachers';
-import Students from './pages/dashboard/students/Students';
-import StudentRecords from './pages/dashboard/records/StudentRecords';
-import Approvals from './pages/dashboard/approvals/Approvals';
-import OnlineVerifications from './pages/dashboard/finance/OnlineVerifications';
-import PointOfSale from './pages/dashboard/finance/PointOfSale';
-import ProxyPaymentUpload from './pages/dashboard/finance/ProxyPaymentUpload';
-import StudentLedger from './pages/dashboard/finance/StudentLedger';
-import TermInvoices from './pages/dashboard/finance/TermInvoices';
-import FinancialReportsHub from './pages/dashboard/finance/FinancialReportsHub';
-import ReceiptViewer from './pages/dashboard/finance/ReceiptViewer';
-import FinanceAssets from './pages/dashboard/finance-setup/FinanceAssets';
-import FinanceFeeBuilder from './pages/dashboard/finance-setup/FinanceFeeBuilder';
-import ClassFees from './pages/dashboard/finance-setup/ClassFees';
-import Reports from './pages/dashboard/reports/Reports';
-import AcademicAnalysis from './pages/dashboard/reports/AcademicAnalysis';
-import AttendanceReport from './pages/dashboard/reports/AttendanceReport';
-import ResultSheetViewer from './pages/dashboard/reports/ResultSheetViewer';
-import ResultSample from './pages/dashboard/reports/ResultSample';
-import ResultManagement from './pages/dashboard/results/ResultManagement';
-import AdminReviewResults from './pages/dashboard/results/AdminReviewResults';
-import Scoresheets from './pages/dashboard/results/Scoresheets';
-import RoleManagement from './pages/dashboard/admin/operations/RoleManagement';
-import SubjectAllocations from './pages/dashboard/admin/operations/SubjectAllocations';
-import ClassAllocations from './pages/dashboard/admin/operations/ClassAllocations';
-import SessionOperation from './pages/dashboard/admin/operations/SessionOperation';
-import TermSetup from './pages/dashboard/admin/operations/TermSetup';
-import TemplateGallery from './pages/dashboard/admin/operations/TemplateGallery';
-import GradingRules from './pages/dashboard/admin/operations/GradingRules';
-import GateScanner from './pages/dashboard/admin/GateScanner';
-import GateAttendanceLog from './pages/dashboard/admin/GateAttendanceLog';
-import ManualClearance from './pages/dashboard/admin/ManualClearance';
-import ManualScan from './pages/dashboard/admin/ManualScan';
 import SystemLayout from './components/layout/SystemLayout';
-import SystemOverview from './pages/dashboard/admin/SystemOverview';
-import SystemSchools from './pages/dashboard/admin/SystemSchools';
-import SchoolManagement from './pages/dashboard/admin/SchoolManagement';
-import SystemSettings from './pages/dashboard/admin/SystemSettings';
-import PromotionManagement from './pages/dashboard/operations/PromotionManagement';
-import { BranchManagement } from './pages/dashboard/operations/BranchManagement';
-import MyClass from './pages/dashboard/teacher/MyClass';
-import ContinuousAssessment from './pages/dashboard/teacher/ContinuousAssessment';
-import AttendanceRegister from './pages/dashboard/teacher/AttendanceRegister';
-import Utilities from './pages/dashboard/teacher/Utilities';
-import TeacherResults from './pages/dashboard/teacher/TeacherResults';
-import StaffAttendanceReport from './pages/dashboard/attendance/StaffAttendanceReport';
-import ParentHub from './pages/dashboard/parent/ParentHub';
-import ParentUserManual from './pages/dashboard/parent/ParentUserManual';
-import VendorHub from './pages/dashboard/vendor/VendorHub';
-import AdmissionsHub from './pages/dashboard/admissions/AdmissionsHub';
-import ProfileSettings from './pages/dashboard/ProfileSettings';
-import PublicParentIntakeForm from './pages/public/PublicParentIntakeForm';
-import ParentIntakePage from './pages/dashboard/admissions/ParentIntakePage';
 import { OfflineIndicator } from './components/pwa/OfflineIndicator';
+
+const Overview = lazy(() => import('./pages/dashboard/Overview'));
+const SchoolConfig = lazy(() => import('./pages/dashboard/settings/SchoolConfig'));
+const Classes = lazy(() => import('./pages/dashboard/academics/Classes'));
+const Subjects = lazy(() => import('./pages/dashboard/academics/Subjects'));
+const Teachers = lazy(() => import('./pages/dashboard/teachers/Teachers'));
+const Students = lazy(() => import('./pages/dashboard/students/Students'));
+const StudentRecords = lazy(() => import('./pages/dashboard/records/StudentRecords'));
+const Approvals = lazy(() => import('./pages/dashboard/approvals/Approvals'));
+const OnlineVerifications = lazy(() => import('./pages/dashboard/finance/OnlineVerifications'));
+const PointOfSale = lazy(() => import('./pages/dashboard/finance/PointOfSale'));
+const ProxyPaymentUpload = lazy(() => import('./pages/dashboard/finance/ProxyPaymentUpload'));
+const StudentLedger = lazy(() => import('./pages/dashboard/finance/StudentLedger'));
+const TermInvoices = lazy(() => import('./pages/dashboard/finance/TermInvoices'));
+const FinancialReportsHub = lazy(() => import('./pages/dashboard/finance/FinancialReportsHub'));
+const ReceiptViewer = lazy(() => import('./pages/dashboard/finance/ReceiptViewer'));
+const FinanceAssets = lazy(() => import('./pages/dashboard/finance-setup/FinanceAssets'));
+const FinanceFeeBuilder = lazy(() => import('./pages/dashboard/finance-setup/FinanceFeeBuilder'));
+const ClassFees = lazy(() => import('./pages/dashboard/finance-setup/ClassFees'));
+const Reports = lazy(() => import('./pages/dashboard/reports/Reports'));
+const AcademicAnalysis = lazy(() => import('./pages/dashboard/reports/AcademicAnalysis'));
+const AttendanceReport = lazy(() => import('./pages/dashboard/reports/AttendanceReport'));
+const ResultSheetViewer = lazy(() => import('./pages/dashboard/reports/ResultSheetViewer'));
+const ResultSample = lazy(() => import('./pages/dashboard/reports/ResultSample'));
+const ResultManagement = lazy(() => import('./pages/dashboard/results/ResultManagement'));
+const AdminReviewResults = lazy(() => import('./pages/dashboard/results/AdminReviewResults'));
+const Scoresheets = lazy(() => import('./pages/dashboard/results/Scoresheets'));
+const RoleManagement = lazy(() => import('./pages/dashboard/admin/operations/RoleManagement'));
+const SubjectAllocations = lazy(() => import('./pages/dashboard/admin/operations/SubjectAllocations'));
+const ClassAllocations = lazy(() => import('./pages/dashboard/admin/operations/ClassAllocations'));
+const SessionOperation = lazy(() => import('./pages/dashboard/admin/operations/SessionOperation'));
+const TermSetup = lazy(() => import('./pages/dashboard/admin/operations/TermSetup'));
+const TemplateGallery = lazy(() => import('./pages/dashboard/admin/operations/TemplateGallery'));
+const GradingRules = lazy(() => import('./pages/dashboard/admin/operations/GradingRules'));
+const GateScanner = lazy(() => import('./pages/dashboard/admin/GateScanner'));
+const GateAttendanceLog = lazy(() => import('./pages/dashboard/admin/GateAttendanceLog'));
+const ManualClearance = lazy(() => import('./pages/dashboard/admin/ManualClearance'));
+const ManualScan = lazy(() => import('./pages/dashboard/admin/ManualScan'));
+const SystemOverview = lazy(() => import('./pages/dashboard/admin/SystemOverview'));
+const SystemSchools = lazy(() => import('./pages/dashboard/admin/SystemSchools'));
+const SchoolManagement = lazy(() => import('./pages/dashboard/admin/SchoolManagement'));
+const SystemSettings = lazy(() => import('./pages/dashboard/admin/SystemSettings'));
+const PromotionManagement = lazy(() => import('./pages/dashboard/operations/PromotionManagement'));
+const BranchManagement = lazy(() => import('./pages/dashboard/operations/BranchManagement').then(m => ({ default: m.BranchManagement })));
+const MyClass = lazy(() => import('./pages/dashboard/teacher/MyClass'));
+const ContinuousAssessment = lazy(() => import('./pages/dashboard/teacher/ContinuousAssessment'));
+const AttendanceRegister = lazy(() => import('./pages/dashboard/teacher/AttendanceRegister'));
+const Utilities = lazy(() => import('./pages/dashboard/teacher/Utilities'));
+const TeacherResults = lazy(() => import('./pages/dashboard/teacher/TeacherResults'));
+const StaffAttendanceReport = lazy(() => import('./pages/dashboard/attendance/StaffAttendanceReport'));
+const ParentHub = lazy(() => import('./pages/dashboard/parent/ParentHub'));
+const ParentUserManual = lazy(() => import('./pages/dashboard/parent/ParentUserManual'));
+const VendorHub = lazy(() => import('./pages/dashboard/vendor/VendorHub'));
+const AdmissionsHub = lazy(() => import('./pages/dashboard/admissions/AdmissionsHub'));
+const ProfileSettings = lazy(() => import('./pages/dashboard/ProfileSettings'));
+const PublicParentIntakeForm = lazy(() => import('./pages/public/PublicParentIntakeForm'));
+const ParentIntakePage = lazy(() => import('./pages/dashboard/admissions/ParentIntakePage'));
 import { AiChatbot } from './components/ai/AiChatbot';
 import { InstallAppPrompt } from './components/pwa/InstallAppPrompt';
 import { PwaUpdateBanner } from './components/pwa/PwaUpdateBanner';
@@ -93,6 +94,7 @@ function App() {
           <BranchProvider>
             <DialogProvider>
               <BrowserRouter>
+                <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>Loading...</div>}>
                 <Routes>
                   <Route 
                     path="/" 
@@ -208,6 +210,7 @@ function App() {
                     <Route path="profile" element={<ProfileSettings />} />
                   </Route>
                 </Routes>
+                </Suspense>
               </BrowserRouter>
             </DialogProvider>
           </BranchProvider>
