@@ -527,6 +527,7 @@ hr.top-rule {
   .result-sheet-container {
     padding: 0 !important;
     background: #fff !important;
+    zoom: 0.88;
     min-height: auto !important;
   }
   .sheet {
