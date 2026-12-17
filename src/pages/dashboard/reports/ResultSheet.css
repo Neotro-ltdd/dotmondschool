@@ -151,7 +151,7 @@ body {
   filter: grayscale(30%);
 }
 
-.sheet > *:not(.watermark-container) {
+.sheet > *:not(.watermark):not(.watermark-container) {
   position: relative;
   z-index: 1;
 }
