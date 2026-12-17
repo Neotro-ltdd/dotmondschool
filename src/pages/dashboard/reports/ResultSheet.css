@@ -516,9 +516,17 @@ hr.top-rule {
     size: A4 portrait;
     margin: 6mm;
   }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   body {
     background: #fff !important;
     padding: 0 !important;
+  }
+  .watermark-container {
+    display: flex !important;
+    visibility: visible !important;
   }
   .no-print,
   .actions-bar {
