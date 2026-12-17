@@ -527,6 +527,7 @@ hr.top-rule {
   .watermark-container {
     display: flex !important;
     visibility: visible !important;
+    opacity: 0.12 !important;
   }
   .no-print,
   .actions-bar {
