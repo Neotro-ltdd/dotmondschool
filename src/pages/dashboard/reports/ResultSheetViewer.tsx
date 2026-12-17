@@ -30,6 +30,8 @@ interface ResultData {
   averageGrade?: string;
   positionInClass: string;
   daysStudentPresent: number;
+  daysSchoolOpened?: number;
+  totalSchoolDays?: number;
   principalComment: string;
   teacherComment: string;
   principalSignatureUrl: string | null;
@@ -294,15 +296,15 @@ const ResultSheetViewer: React.FC = () => {
             <h4>ATTENDANCE</h4>
             <div className="row">
               <span>Days School Opened:</span>
-              <b>118</b>
+              <b>{result.daysSchoolOpened ?? result.totalSchoolDays ?? 0}</b>
             </div>
             <div className="row">
               <span>Days Present:</span>
-              <b>{result.daysStudentPresent || 118}</b>
+              <b>{result.daysStudentPresent ?? 0}</b>
             </div>
             <div className="row">
               <span>Days Absent:</span>
-              <b>{Math.max(0, 118 - (result.daysStudentPresent || 118))}</b>
+              <b>{Math.max(0, (result.daysSchoolOpened ?? result.totalSchoolDays ?? 0) - (result.daysStudentPresent ?? 0))}</b>
             </div>
           </div>
 

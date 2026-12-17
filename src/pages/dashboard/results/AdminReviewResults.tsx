@@ -28,6 +28,7 @@ interface StudentResultItem {
   positionInClass: number;
   principalRemarks?: string;
   classTeacherRemarks?: string;
+  isCleared?: boolean;
 }
 
 interface BatchResultResponse {
@@ -346,6 +347,7 @@ export default function AdminReviewResults() {
                 <th>Term Average</th>
                 <th>Class Position</th>
                 <th>Batch Status</th>
+                <th>Fee Status</th>
                 <th style={{ textAlign: 'center' }}>Actions</th>
               </tr>
             </thead>
@@ -395,6 +397,18 @@ export default function AdminReviewResults() {
                           }
                         ></span>
                         {batchStatus}
+                      </span>
+                    </td>
+                    <td>
+                      <span
+                        className={`status-pill ${r.isCleared ? 'active' : 'inactive'}`}
+                      >
+                        <span
+                          className={
+                            r.isCleared ? 'status-dot' : 'status-dot-inactive'
+                          }
+                        ></span>
+                        {r.isCleared ? 'Cleared' : 'Not Cleared'}
                       </span>
                     </td>
                     <td style={{ textAlign: 'center' }}>

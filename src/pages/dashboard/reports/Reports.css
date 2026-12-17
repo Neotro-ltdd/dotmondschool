@@ -714,6 +714,9 @@
 
 /* Print Overrides */
 @media print {
+  @page {
+    margin: 8mm;
+  }
   .no-print,
   .reports-tab-nav,
   .reports-filter-bar {
@@ -727,5 +730,17 @@
     border: none;
     box-shadow: none;
     padding: 0;
+  }
+  .reports-content-panel table th,
+  .reports-content-panel table td {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  .reports-content-panel h1,
+  .reports-content-panel h2,
+  .reports-content-panel h3,
+  .reports-content-panel p {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
   }
 }
