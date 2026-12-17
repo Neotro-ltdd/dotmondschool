@@ -125,6 +125,7 @@ body {
   overflow: hidden;
 }
 
+.watermark,
 .watermark-container {
   position: absolute;
   top: 50%;
@@ -135,7 +136,10 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0.05;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.08;
   pointer-events: none;
   z-index: 0;
 }
@@ -524,6 +528,7 @@ hr.top-rule {
     background: #fff !important;
     padding: 0 !important;
   }
+  .watermark,
   .watermark-container {
     display: flex !important;
     visibility: visible !important;
