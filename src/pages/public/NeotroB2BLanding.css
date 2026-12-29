@@ -1,0 +1,496 @@
+.nas-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+.nas-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Nav */
+.nas-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nas-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 72px;
+}
+
+.nas-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nas-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nas-brand-name {
+  display: block;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.nas-brand-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.nas-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nas-nav-links a {
+  text-decoration: none;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.nas-nav-links a:hover {
+  color: #0f172a;
+}
+
+.nas-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.nas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.nas-btn-lg {
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.nas-btn-primary {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.nas-btn-primary:hover {
+  background: #1e40af;
+}
+
+.nas-btn-ghost {
+  color: #334155;
+  background: transparent;
+}
+
+.nas-btn-ghost:hover {
+  background: #f1f5f9;
+}
+
+.nas-btn-outline {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.nas-btn-outline:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.nas-btn-white {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.nas-btn-white:hover {
+  background: #f1f5f9;
+}
+
+.nas-btn-outline-white {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.nas-btn-outline-white:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Hero */
+.nas-hero {
+  padding: 5rem 0 4rem;
+  background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 60%);
+  text-align: center;
+}
+
+.nas-hero-inner {
+  max-width: 880px;
+}
+
+.nas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.nas-h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: #0f172a;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.nas-subheadline {
+  font-size: 1.125rem;
+  color: #475569;
+  max-width: 740px;
+  margin: 0 auto 2rem;
+}
+
+.nas-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 3rem;
+}
+
+.nas-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.nas-proof-item strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.nas-proof-item span {
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Sections */
+.nas-section {
+  padding: 4.5rem 0;
+}
+
+.nas-section-alt {
+  background: #f8fafc;
+}
+
+.nas-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2.75rem;
+}
+
+.nas-section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.85rem;
+}
+
+.nas-section-header p {
+  color: #475569;
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+/* Comparison Table */
+.nas-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.nas-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.nas-comparison-table th,
+.nas-comparison-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.94rem;
+}
+
+.nas-comparison-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.nas-col-highlight {
+  background: #eff6ff !important;
+  color: #1e3a8a !important;
+}
+
+.nas-feature-cell {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nas-competitor-cell {
+  color: #64748b;
+}
+
+.nas-nas-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+/* Modules Grid */
+.nas-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+.nas-module-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.nas-module-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.nas-module-card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+  color: #0f172a;
+}
+
+.nas-module-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.nas-module-card li + li {
+  margin-top: 0.5rem;
+}
+
+/* Steps */
+.nas-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.nas-step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.75rem;
+}
+
+.nas-step-num {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #1e3a8a;
+  background: #dbeafe;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.nas-step-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.nas-step-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+/* FAQ */
+.nas-faq-container {
+  max-width: 820px;
+}
+
+.nas-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.nas-faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.nas-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: transparent;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nas-faq-answer {
+  padding: 0 1.25rem 1.15rem;
+  color: #475569;
+  font-size: 0.93rem;
+}
+
+/* CTA Banner */
+.nas-cta-banner {
+  padding: 4.5rem 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.nas-cta-inner {
+  max-width: 760px;
+}
+
+.nas-cta-icon {
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.nas-cta-banner h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  margin: 0 0 2rem;
+}
+
+.nas-cta-banner .nas-hero-ctas {
+  margin-bottom: 0;
+}
+
+/* Footer */
+.nas-footer {
+  border-top: 1px solid #e2e8f0;
+  padding: 1.5rem 0;
+  background: #ffffff;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.nas-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nas-footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nas-footer-links a {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .nas-nav-links {
+    display: none;
+  }
+  .nas-proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nas-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}

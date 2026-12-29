@@ -7,3 +7,5 @@ export { default as PublicScheduleVisitForm } from './dotmond/PublicScheduleVisi
 export { default as NeotroLanding } from './neotro/NeotroLanding';
 export { default as NeotroAdmissionForm } from './neotro/NeotroAdmissionForm';
 export { default as NeotroScheduleVisitForm } from './neotro/NeotroScheduleVisitForm';
+
+export { NeotroB2BLanding } from './NeotroB2BLanding';

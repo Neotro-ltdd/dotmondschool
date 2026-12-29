@@ -9,6 +9,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { 
   LandingPage, 
   NeotroLanding, 
+  NeotroB2BLanding,
   PublicAdmissionForm, 
   NeotroAdmissionForm, 
   PublicScheduleVisitForm, 
@@ -98,7 +99,7 @@ function App() {
                 <Routes>
                   <Route 
                     path="/" 
-                    element={isNeotro ? <NeotroLanding /> : <LandingPage />} 
+                    element={<NeotroB2BLanding />} 
                   />
                   <Route 
                     path="/login" 
