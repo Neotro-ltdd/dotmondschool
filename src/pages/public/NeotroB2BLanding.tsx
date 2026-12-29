@@ -13,7 +13,10 @@ import {
   ChevronUp,
   ExternalLink,
   QrCode,
-  TrendingUp,
+  BookOpen,
+  GraduationCap,
+  Settings,
+  ArrowUpRight,
 } from 'lucide-react';
 import './NeotroB2BLanding.css';
 
@@ -120,13 +123,13 @@ export const NeotroB2BLanding: React.FC = () => {
         <div className="nas-container nas-nav-inner">
           <a href="#" className="nas-brand">
             <img
-              src="/images/neotro-logo.jpg"
+              src="/images/nas-logo.png"
               alt="Neotro Academic System (NAS)"
               className="nas-brand-logo"
             />
             <div>
               <span className="nas-brand-name">Neotro Academic System</span>
-              <span className="nas-brand-sub">NAS Enterprise School ERP</span>
+              <span className="nas-brand-sub">NAS</span>
             </div>
           </a>
 
@@ -144,97 +147,76 @@ export const NeotroB2BLanding: React.FC = () => {
               rel="noopener noreferrer"
               className="nas-btn nas-btn-outline"
             >
-              Live Portal <ExternalLink size={14} />
+              Live Demo Portal <ExternalLink size={14} />
             </a>
             <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary">
-              Book Demo
+              Book a Proprietor Demo
             </Link>
           </div>
         </div>
       </header>
 
-      {/* 1. Split Hero Section */}
-      <section className="nas-hero">
-        <div className="nas-hero-glow" aria-hidden="true" />
-        <div className="nas-container nas-hero-grid">
-          {/* Left Column */}
-          <div className="nas-hero-left">
-            <div className="nas-eyebrow">
-              <QrCode size={14} />
-              <span>QR Gate Attendance · Fee-Gated Results · Proprietor Reports</span>
-            </div>
+      {/* 1. Glassmorphic Hero Section */}
+      <section className="nas-hero-glass">
+        <img
+          src="/images/nas-campus-hero.jpg"
+          alt="Nigerian secondary school students walking across a modern school courtyard"
+          className="nas-hero-bg"
+        />
+        <div className="nas-hero-scrim" aria-hidden="true" />
 
-            <h1 className="nas-h1">Run Every Campus From One Portal.</h1>
-
-            <p className="nas-subheadline">
-              Turn existing teacher phones into QR attendance scanners, automate fee-gated results,
-              and deliver daily proprietor digests—with zero gate hardware to buy.
-            </p>
-
-            <div className="nas-hero-ctas">
-              <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
-                Book a Proprietor Demo <ArrowRight size={17} />
-              </Link>
-              <a
-                href="https://neotro-portal.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nas-btn nas-btn-outline nas-btn-lg"
-              >
-                See Live School Portal <ExternalLink size={16} />
-              </a>
-            </div>
-
-            <div className="nas-trust-line">
-              <span>
-                <CheckCircle2 size={15} /> Multi-branch ready
-              </span>
-              <span>
-                <CheckCircle2 size={15} /> SMS &amp; email alerts
-              </span>
-              <span>
-                <ShieldCheck size={15} /> Isolated school data
-              </span>
-            </div>
+        <div className="nas-glass-card">
+          <div className="nas-glass-eyebrow">
+            <QrCode size={14} />
+            <span>ZERO-HARDWARE ATTENDANCE · FULL SCHOOL ERP</span>
           </div>
 
-          {/* Right Column: Daily Proprietor Digest Preview */}
-          <div className="nas-hero-right">
-            <div className="nas-digest-card">
-              <div className="nas-digest-header">
-                <div>
-                  <span className="nas-digest-label">Daily Proprietor Digest</span>
-                  <strong className="nas-digest-title">Main &amp; Lekki Campuses</strong>
-                </div>
-                <span className="nas-digest-badge">Live Sync</span>
-              </div>
-
-              <div className="nas-digest-metrics">
-                <div className="nas-metric-box">
-                  <span className="nas-metric-label">Gate Attendance</span>
-                  <strong className="nas-metric-val">96.4%</strong>
-                  <span className="nas-metric-sub">1,142 scanned via QR</span>
-                </div>
-                <div className="nas-metric-box">
-                  <span className="nas-metric-label">Term Collections</span>
-                  <strong className="nas-metric-val">84%</strong>
-                  <span className="nas-metric-sub">
-                    <TrendingUp size={12} /> Auto-reconciled
-                  </span>
-                </div>
-              </div>
-
-              <div className="nas-digest-dark-box">
-                <div className="nas-digest-dark-top">
-                  <span>CA &amp; Result Broadsheets</span>
-                  <span>First Term</span>
-                </div>
-                <p>
-                  Report cards locked for 19 pending balances; 953 released automatically.
-                </p>
-              </div>
-            </div>
+          <div className="nas-glass-lockup">
+            <img src="/images/nas-logo.png" alt="NAS" className="nas-glass-logo" />
+            <span>NAS</span>
+            <span className="nas-glass-dot">·</span>
+            <span className="nas-glass-subbrand">NEOTRO ACADEMIC SYSTEM</span>
           </div>
+
+          <h1 className="nas-glass-h1">The Complete Operating System for Your School.</h1>
+
+          <p className="nas-glass-sub">
+            Manage QR attendance, automated fee collection, CA broadsheets, and daily proprietor
+            reports from any phone—no hardware required.
+          </p>
+
+          <div className="nas-glass-tiles">
+            <a href="#modules" className="nas-glass-tile">
+              <GraduationCap size={30} />
+              <span>ATTENDANCE &amp; PORTAL</span>
+            </a>
+            <a href="#modules" className="nas-glass-tile">
+              <BookOpen size={30} />
+              <span>ACADEMICS &amp; CA</span>
+            </a>
+            <a href="#modules" className="nas-glass-tile">
+              <Settings size={30} />
+              <span>PROPRIETOR REPORTS</span>
+            </a>
+          </div>
+
+          <div className="nas-glass-ctas">
+            <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
+              Book a Proprietor Demo <ArrowRight size={17} />
+            </Link>
+            <a
+              href="https://neotro-portal.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nas-btn nas-btn-glass-outline nas-btn-lg"
+            >
+              See Live School Portal <ArrowUpRight size={17} />
+            </a>
+          </div>
+
+          <p className="nas-glass-trust">
+            Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
+          </p>
         </div>
       </section>
 
