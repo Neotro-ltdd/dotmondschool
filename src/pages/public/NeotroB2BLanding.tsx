@@ -162,6 +162,9 @@ export const NeotroB2BLanding: React.FC = () => {
           src="/images/nas-campus-hero.jpg"
           alt="Nigerian secondary school students walking across a modern school courtyard"
           className="nas-hero-bg"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
         />
         <div className="nas-hero-scrim" aria-hidden="true" />
 
