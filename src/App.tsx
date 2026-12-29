@@ -218,7 +218,7 @@ function App() {
           <AiChatbot />
         </AuthProvider>
       </TenantProvider>
-      <InstallAppPrompt />
+      {/* InstallAppPrompt disabled on B2B landing branch */}
     </ThemeProvider>
     </PWAProvider>
   );
