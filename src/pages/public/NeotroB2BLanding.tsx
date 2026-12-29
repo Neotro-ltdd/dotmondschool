@@ -11,8 +11,9 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Sparkles,
   ExternalLink,
+  QrCode,
+  TrendingUp,
 } from 'lucide-react';
 import './NeotroB2BLanding.css';
 
@@ -20,12 +21,12 @@ const COMPARISON_ROWS = [
   {
     feature: 'Scanning Hardware',
     competitor: 'Smartphone cameras (no terminals)',
-    nas: 'Smartphone cameras (no terminals)',
+    nas: 'Smartphone cameras (no terminals) + optional RFID upgrade',
   },
   {
     feature: 'Teacher Attendance & Daily/Weekly Logs',
     competitor: 'Yes',
-    nas: 'Yes + Proprietor Summary Views',
+    nas: 'Yes + Proprietor Digest Views',
   },
   {
     feature: 'Multi-Channel Parent Alerts',
@@ -56,7 +57,7 @@ const CORE_MODULES = [
     points: [
       'Teachers scan IDs directly from their phones—no biometric machines, gate kiosks, or extra capex.',
       'Tracks check-ins, punctuality, and class-level logs with verifiable records.',
-      'Proprietor Daily & Weekly Reports: Spot chronic lateness, missing registers, and weekly attendance trends before parent complaints start.',
+      'Proprietor Daily & Weekly Reports: Spot chronic lateness, missing registers, and weekly trends early.',
     ],
   },
   {
@@ -93,7 +94,7 @@ const CORE_MODULES = [
 const FAQS = [
   {
     q: 'Do we need to buy scanners or biometric devices?',
-    a: 'No. Teachers use smartphones to scan and log attendance from day one.',
+    a: 'No. Teachers use smartphones to scan and log attendance from day one, with optional RFID/barcode gate terminals later.',
   },
   {
     q: 'Can I see both daily roll calls and weekly patterns?',
@@ -117,20 +118,20 @@ export const NeotroB2BLanding: React.FC = () => {
       {/* Top Navigation */}
       <header className="nas-nav">
         <div className="nas-container nas-nav-inner">
-          <div className="nas-brand">
+          <a href="#" className="nas-brand">
             <img
               src="/images/neotro-logo.jpg"
-              alt="Neotro Smart School System"
+              alt="Neotro Academic System (NAS)"
               className="nas-brand-logo"
             />
             <div>
-              <span className="nas-brand-name">Neotro Smart School System</span>
-              <span className="nas-brand-sub">Neotro Academic System (NAS)</span>
+              <span className="nas-brand-name">Neotro Academic System</span>
+              <span className="nas-brand-sub">NAS Enterprise School ERP</span>
             </div>
-          </div>
+          </a>
 
           <nav className="nas-nav-links">
-            <a href="#comparison">Why NAS</a>
+            <a href="#why-nas">Why NAS</a>
             <a href="#modules">Modules</a>
             <a href="#rollout">Rollout</a>
             <a href="#faq">FAQ</a>
@@ -141,90 +142,111 @@ export const NeotroB2BLanding: React.FC = () => {
               href="https://neotro-portal.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="nas-btn nas-btn-ghost"
+              className="nas-btn nas-btn-outline"
             >
-              Live Demo Portal <ExternalLink size={15} />
+              Live Portal <ExternalLink size={14} />
             </a>
             <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary">
-              Book a Proprietor Demo
+              Book Demo
             </Link>
           </div>
         </div>
       </header>
 
-      {/* 1. Hero Section */}
+      {/* 1. Split Hero Section */}
       <section className="nas-hero">
-        <div className="nas-container nas-hero-inner">
-          <div className="nas-eyebrow">
-            <Sparkles size={14} />
-            <span>ZERO-HARDWARE ATTENDANCE + FULL SCHOOL ERP</span>
+        <div className="nas-hero-glow" aria-hidden="true" />
+        <div className="nas-container nas-hero-grid">
+          {/* Left Column */}
+          <div className="nas-hero-left">
+            <div className="nas-eyebrow">
+              <QrCode size={14} />
+              <span>QR Gate Attendance · Fee-Gated Results · Proprietor Reports</span>
+            </div>
+
+            <h1 className="nas-h1">Run Every Campus From One Portal.</h1>
+
+            <p className="nas-subheadline">
+              Turn existing teacher phones into QR attendance scanners, automate fee-gated results,
+              and deliver daily proprietor digests—with zero gate hardware to buy.
+            </p>
+
+            <div className="nas-hero-ctas">
+              <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
+                Book a Proprietor Demo <ArrowRight size={17} />
+              </Link>
+              <a
+                href="https://neotro-portal.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nas-btn nas-btn-outline nas-btn-lg"
+              >
+                See Live School Portal <ExternalLink size={16} />
+              </a>
+            </div>
+
+            <div className="nas-trust-line">
+              <span>
+                <CheckCircle2 size={15} /> Multi-branch ready
+              </span>
+              <span>
+                <CheckCircle2 size={15} /> SMS &amp; email alerts
+              </span>
+              <span>
+                <ShieldCheck size={15} /> Isolated school data
+              </span>
+            </div>
           </div>
 
-          <h1 className="nas-h1">
-            One System for Attendance, Fees, Results &amp; Daily Proprietor Reports.
-          </h1>
+          {/* Right Column: Daily Proprietor Digest Preview */}
+          <div className="nas-hero-right">
+            <div className="nas-digest-card">
+              <div className="nas-digest-header">
+                <div>
+                  <span className="nas-digest-label">Daily Proprietor Digest</span>
+                  <strong className="nas-digest-title">Main &amp; Lekki Campuses</strong>
+                </div>
+                <span className="nas-digest-badge">Live Sync</span>
+              </div>
 
-          <p className="nas-subheadline">
-            Stop chasing paper registers and juggling disconnected tools. Teachers scan with
-            existing smartphones—zero hardware devices required—while proprietors get instant daily
-            and weekly attendance reports, CA broadsheets, and cashless tuition collection in one
-            platform.
-          </p>
+              <div className="nas-digest-metrics">
+                <div className="nas-metric-box">
+                  <span className="nas-metric-label">Gate Attendance</span>
+                  <strong className="nas-metric-val">96.4%</strong>
+                  <span className="nas-metric-sub">1,142 scanned via QR</span>
+                </div>
+                <div className="nas-metric-box">
+                  <span className="nas-metric-label">Term Collections</span>
+                  <strong className="nas-metric-val">84%</strong>
+                  <span className="nas-metric-sub">
+                    <TrendingUp size={12} /> Auto-reconciled
+                  </span>
+                </div>
+              </div>
 
-          <div className="nas-hero-ctas">
-            <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
-              Book a Proprietor Demo <ArrowRight size={18} />
-            </Link>
-            <a
-              href="https://neotro-portal.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nas-btn nas-btn-outline nas-btn-lg"
-            >
-              See Live School Portal <ExternalLink size={17} />
-            </a>
-          </div>
-
-          <div className="nas-proof-strip">
-            <div className="nas-proof-item">
-              <strong>₦0</strong>
-              <span>Extra Scanning Hardware</span>
-            </div>
-            <div className="nas-proof-item">
-              <strong>Daily &amp; Weekly</strong>
-              <span>Proprietor Reports</span>
-            </div>
-            <div className="nas-proof-item">
-              <strong>WhatsApp, SMS &amp; Email</strong>
-              <span>Parent Alerts</span>
-            </div>
-            <div className="nas-proof-item">
-              <strong>End-to-End</strong>
-              <span>Fees, Admissions &amp; Results</span>
-            </div>
-            <div className="nas-step-card">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
-              </p>
+              <div className="nas-digest-dark-box">
+                <div className="nas-digest-dark-top">
+                  <span>CA &amp; Result Broadsheets</span>
+                  <span>First Term</span>
+                </div>
+                <p>
+                  Report cards locked for 19 pending balances; 953 released automatically.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. Why Proprietors Switch */}
-      <section id="comparison" className="nas-section nas-section-alt">
+      <section id="why-nas" className="nas-section nas-section-alt">
         <div className="nas-container">
           <div className="nas-section-header">
             <h2>Why Buy a Standalone Scanner When You Can Run the Whole School?</h2>
             <p>
               Single-purpose attendance apps only solve half the problem—leaving your bursar in
-              spreadsheets, your academics team in manual broadsheets, and your admissions desk on
-              WhatsApp. Neotro gives you <strong>smartphone-based teacher &amp; student check-ins</strong>{' '}
-              <em>plus</em> the complete enterprise operating system your school actually graduates
-              into.
+              spreadsheets and your academics team in manual broadsheets. Neotro gives you{' '}
+              <strong>smartphone-based check-ins</strong> <em>plus</em> the complete school ERP.
             </p>
           </div>
 
@@ -250,14 +272,6 @@ export const NeotroB2BLanding: React.FC = () => {
                 ))}
               </tbody>
             </table>
-            <div className="nas-step-card">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -290,19 +304,11 @@ export const NeotroB2BLanding: React.FC = () => {
                 </div>
               );
             })}
-            <div className="nas-step-card">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
-              </p>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. How Rollout Works */}
+      {/* 4. How Rollout Works + Self-Funding Pricing */}
       <section id="rollout" className="nas-section nas-section-alt">
         <div className="nas-container">
           <div className="nas-section-header">
@@ -334,12 +340,12 @@ export const NeotroB2BLanding: React.FC = () => {
                 from one dashboard.
               </p>
             </div>
-            <div className="nas-step-card">
+            <div className="nas-step-card nas-step-pricing">
               <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
               <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
               <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
+                A modest per-student termly portal &amp; security levy covers WhatsApp, SMS, and
+                cloud hosting while leaving a healthy margin for your school.
               </p>
             </div>
           </div>
@@ -370,14 +376,6 @@ export const NeotroB2BLanding: React.FC = () => {
                 </div>
               );
             })}
-            <div className="nas-step-card">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -385,11 +383,11 @@ export const NeotroB2BLanding: React.FC = () => {
       {/* 6. Bottom Conversion Block */}
       <section className="nas-cta-banner">
         <div className="nas-container nas-cta-inner">
-          <BarChart3 size={36} className="nas-cta-icon" />
+          <BarChart3 size={34} className="nas-cta-icon" />
           <h2>Replace Paper Registers Without Buying Hardware—or Settling for a Partial Tool.</h2>
-          <div className="nas-hero-ctas">
+          <div className="nas-hero-ctas nas-cta-center">
             <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-white nas-btn-lg">
-              Schedule a Live Walkthrough <ArrowRight size={18} />
+              Schedule a Live Walkthrough <ArrowRight size={17} />
             </Link>
             <a
               href="https://neotro-portal.vercel.app/"
@@ -397,16 +395,8 @@ export const NeotroB2BLanding: React.FC = () => {
               rel="noopener noreferrer"
               className="nas-btn nas-btn-outline-white nas-btn-lg"
             >
-              Explore Demo Portal <ExternalLink size={17} />
+              Explore Demo Portal <ExternalLink size={16} />
             </a>
-            <div className="nas-step-card">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
-                SMS, and cloud hosting while leaving a healthy margin for your school.
-              </p>
-            </div>
           </div>
         </div>
       </section>
