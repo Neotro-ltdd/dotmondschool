@@ -118,10 +118,14 @@ export const NeotroB2BLanding: React.FC = () => {
       <header className="nas-nav">
         <div className="nas-container nas-nav-inner">
           <div className="nas-brand">
-            <span className="nas-brand-mark">N</span>
+            <img
+              src="/images/neotro-logo.jpg"
+              alt="Neotro Smart School System"
+              className="nas-brand-logo"
+            />
             <div>
-              <span className="nas-brand-name">Neotro Academic System</span>
-              <span className="nas-brand-sub">NAS Enterprise School ERP</span>
+              <span className="nas-brand-name">Neotro Smart School System</span>
+              <span className="nas-brand-sub">Neotro Academic System (NAS)</span>
             </div>
           </div>
 
@@ -198,6 +202,14 @@ export const NeotroB2BLanding: React.FC = () => {
               <strong>End-to-End</strong>
               <span>Fees, Admissions &amp; Results</span>
             </div>
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -238,6 +250,14 @@ export const NeotroB2BLanding: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -270,6 +290,14 @@ export const NeotroB2BLanding: React.FC = () => {
                 </div>
               );
             })}
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -306,6 +334,14 @@ export const NeotroB2BLanding: React.FC = () => {
                 from one dashboard.
               </p>
             </div>
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -334,6 +370,14 @@ export const NeotroB2BLanding: React.FC = () => {
                 </div>
               );
             })}
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -355,6 +399,14 @@ export const NeotroB2BLanding: React.FC = () => {
             >
               Explore Demo Portal <ExternalLink size={17} />
             </a>
+            <div className="nas-step-card">
+              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
+              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
+              <p>
+                Frame a modest per-student termly portal &amp; security levy that covers WhatsApp,
+                SMS, and cloud hosting while leaving a healthy margin for your school.
+              </p>
+            </div>
           </div>
         </div>
       </section>
