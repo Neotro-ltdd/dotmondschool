@@ -174,13 +174,6 @@ export const NeotroB2BLanding: React.FC = () => {
             <span>ZERO-HARDWARE ATTENDANCE · FULL SCHOOL ERP</span>
           </div>
 
-          <div className="nas-glass-lockup">
-            <img src="/images/nas-logo.png" alt="NAS" className="nas-glass-logo" />
-            <span>NAS</span>
-            <span className="nas-glass-dot">·</span>
-            <span className="nas-glass-subbrand">NEOTRO ACADEMIC SYSTEM</span>
-          </div>
-
           <h1 className="nas-glass-h1">The Complete Operating System for Your School.</h1>
 
           <p className="nas-glass-sub">
