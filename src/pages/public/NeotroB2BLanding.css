@@ -685,41 +685,53 @@
   }
 }
 
-/* Steps */
-.nas-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
+/* Rollout 5-Step Stacked Rows */
+.nas-rollout-list {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.nas-step-card {
+.nas-rollout-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
   background: #ffffff;
   border: 1px solid #d8e6df;
   border-radius: 14px;
-  padding: 1.5rem;
+  padding: 1.35rem 1.5rem;
 }
 
-.nas-step-num {
-  display: inline-block;
-  font-size: 0.8rem;
+.nas-rollout-num {
+  font-size: 1.6rem;
   font-weight: 800;
+  line-height: 1.1;
   color: #0f5132;
-  background: #ecfdf5;
-  padding: 0.25rem 0.6rem;
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+  min-width: 2.5rem;
 }
 
-.nas-step-card h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.02rem;
+.nas-rollout-body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
-.nas-step-card p {
+.nas-rollout-body p {
   margin: 0;
   color: #475569;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .nas-rollout-row {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.15rem 1.25rem;
+  }
 }
 
 /* FAQ */

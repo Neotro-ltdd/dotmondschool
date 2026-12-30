@@ -297,45 +297,71 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. How Rollout Works + Self-Funding Pricing */}
+      {/* 4. How Rollout Works (5 Simple Steps) */}
       <section id="rollout" className="nas-section nas-section-alt">
         <div className="nas-container">
           <div className="nas-section-header">
-            <h2>How Rollout Works in 3 Simple Steps</h2>
+            <h2>Get Your School Online in 5 Simple Steps</h2>
+            <p>
+              From roster setup to fee-gated report delivery—without buying extra hardware.
+            </p>
           </div>
 
-          <div className="nas-steps-grid">
-            <div className="nas-step-card">
-              <span className="nas-step-num">01</span>
-              <h3>Onboard Classes &amp; Staff</h3>
-              <p>
-                Set up divisions (Early Childhood to Senior Secondary), assign teachers, and import
-                student rosters.
-              </p>
+          <div className="nas-rollout-list">
+            <div className="nas-rollout-row">
+              <span className="nas-rollout-num">01</span>
+              <div className="nas-rollout-body">
+                <h3>Admin Sets Up</h3>
+                <p>
+                  Register the school, create class levels (Early Childhood to Senior Secondary),
+                  assign teachers, and import student rosters.
+                </p>
+              </div>
             </div>
-            <div className="nas-step-card">
-              <span className="nas-step-num">02</span>
-              <h3>Scan on Existing Phones</h3>
-              <p>
-                Teachers start logging attendance immediately using smartphones—zero hardware
-                procurement delays.
-              </p>
+
+            <div className="nas-rollout-row">
+              <span className="nas-rollout-num">02</span>
+              <div className="nas-rollout-body">
+                <h3>Students Get QR IDs</h3>
+                <p>
+                  Issue digital/printable QR identity cards linked to each student&apos;s profile—no
+                  physical card-printing bottlenecks or extra hardware.
+                </p>
+              </div>
             </div>
-            <div className="nas-step-card">
-              <span className="nas-step-num">03</span>
-              <h3>Review Daily &amp; Weekly Reports</h3>
-              <p>
-                Proprietors monitor attendance compliance, fee collection, and academic readiness
-                from one dashboard.
-              </p>
+
+            <div className="nas-rollout-row">
+              <span className="nas-rollout-num">03</span>
+              <div className="nas-rollout-body">
+                <h3>Attendance Is Automatic</h3>
+                <p>
+                  Teachers scan QR cards with existing smartphones. Dashboards and daily/weekly
+                  proprietor reports update without paper registers.
+                </p>
+              </div>
             </div>
-            <div className="nas-step-card nas-step-pricing">
-              <span className="nas-step-num">₦2,000–₦2,500 / Term</span>
-              <h3>Self-Funding Parent Portal &amp; Security Levy</h3>
-              <p>
-                A modest per-student termly portal &amp; security levy covers WhatsApp, SMS, and
-                cloud hosting while leaving a healthy margin for your school.
-              </p>
+
+            <div className="nas-rollout-row">
+              <span className="nas-rollout-num">04</span>
+              <div className="nas-rollout-body">
+                <h3>Grades &amp; Fee Clearance Stay Synced</h3>
+                <p>
+                  Teachers enter CA and exam scores while bursars/accountants verify uploaded
+                  payment invoices to clear balances and send email receipts.
+                </p>
+              </div>
+            </div>
+
+            <div className="nas-rollout-row">
+              <span className="nas-rollout-num">05</span>
+              <div className="nas-rollout-body">
+                <h3>Parents Stay Informed Live</h3>
+                <p>
+                  Cleared parents receive results directly in their inbox and alerts via email or
+                  in-app mobile notifications (per their preference); uncleared fees hold result
+                  delivery until settled.
+                </p>
+              </div>
             </div>
           </div>
         </div>
