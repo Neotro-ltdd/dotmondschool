@@ -122,11 +122,27 @@ export const NeotroB2BLanding: React.FC = () => {
       <header className="nas-nav">
         <div className="nas-container nas-nav-inner">
           <a href="#" className="nas-brand">
-            <img
-              src="/images/nas-logo.png"
-              alt="Neotro Academic System (NAS)"
+            <svg
               className="nas-brand-logo"
-            />
+              viewBox="0 0 44 44"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 13V8C5 6.34315 6.34315 5 8 5H13M31 5H36C37.6569 5 39 6.34315 39 8V13M39 31V36C39 37.6569 37.6569 39 36 39H31M13 39H8C6.34315 39 5 37.6569 5 36V31"
+                stroke="#0F5132"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M22 14.5C19.5 13 15.5 12.5 12 13.2V28.5C15.5 27.8 19.5 28.3 22 30M22 14.5C24.5 13 28.5 12.5 32 13.2V28.5C28.5 27.8 24.5 28.3 22 30M22 14.5V30"
+                stroke="#0F5132"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <div>
               <span className="nas-brand-name">Neotro Academic System</span>
               <span className="nas-brand-sub">NAS</span>
