@@ -901,10 +901,15 @@
 .nas-split-hero-grid {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 65fr) minmax(0, 30fr);
+  justify-content: space-between;
   gap: 2rem;
-  align-items: center;
+  align-items: stretch;
 }
 
 .nas-split-glass-panel {
@@ -920,6 +925,9 @@
 }
 
 .nas-hero-video-frame {
+  display: flex;
+  height: 100%;
+  min-height: 360px;
   border-radius: 24px;
   overflow: hidden;
   border: 1.5px solid rgba(110, 231, 183, 0.38);
@@ -932,8 +940,7 @@
 .nas-hero-video {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
 }
 
