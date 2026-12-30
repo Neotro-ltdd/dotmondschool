@@ -216,10 +216,10 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Why Proprietors Switch (Full-Bleed Split) */}
-      <section id="why-nas" className="nas-section-alt nas-why-split">
-        <div className="nas-why-content">
-          <div className="nas-section-header nas-why-header">
+      {/* 2. Why Proprietors Switch */}
+      <section id="why-nas" className="nas-section nas-section-alt">
+        <div className="nas-container">
+          <div className="nas-section-header">
             <h2>One Platform. Every School Workflow.</h2>
             <p>
               Parents upload payment invoices on the portal, bursars or accountants verify to clear
@@ -251,13 +251,6 @@ export const NeotroB2BLanding: React.FC = () => {
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div className="nas-why-media">
-          <img
-            src="/images/nas-handshake-hands.jpg"
-            alt="School proprietor and Neotro partnership handshake"
-          />
         </div>
       </section>
 
