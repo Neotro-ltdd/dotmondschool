@@ -23,33 +23,23 @@ import './NeotroB2BLanding.css';
 const COMPARISON_ROWS = [
   {
     feature: 'Scanning Hardware',
-    competitor: 'Smartphone cameras (no terminals)',
-    nas: 'Smartphone cameras (no terminals) + optional RFID upgrade',
+    competitor: 'Manual logs or costly terminals',
+    nas: 'Smartphone QR scanning (zero hardware required)',
   },
   {
-    feature: 'Teacher Attendance & Daily/Weekly Logs',
-    competitor: 'Yes',
-    nas: 'Yes + Proprietor Digest Views',
+    feature: 'Teacher Attendance & Digests',
+    competitor: 'Paper sheets & late summaries',
+    nas: 'Live logs + Daily & Weekly Proprietor Reports',
   },
   {
-    feature: 'Multi-Channel Parent Alerts',
-    competitor: 'SMS / credit-driven',
-    nas: 'WhatsApp, SMS & Email',
+    feature: 'Parent Alerts',
+    competitor: 'Rigid / forced broadcasts',
+    nas: 'Email notifications + parent-selected alert preference',
   },
   {
-    feature: 'CA Computation & Broadsheets',
-    competitor: 'Limited / basic',
-    nas: 'Full CA, Broadsheets & Digital Sign-Off',
-  },
-  {
-    feature: 'Cashless Tuition & Receipts',
-    competitor: 'No',
-    nas: 'Built-In Payment Gateway & Analytics',
-  },
-  {
-    feature: 'Admissions & Exit Clearances',
-    competitor: 'No',
-    nas: 'Built-In Lifecycle & Clearance Workflows',
+    feature: 'Fee Verification & Receipts',
+    competitor: 'Manual chasing & spreadsheets',
+    nas: 'Invoice upload, bursar/accountant clearance & email receipt',
   },
 ];
 
@@ -216,54 +206,48 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Why Proprietors Switch */}
-      <section id="why-nas" className="nas-section nas-section-alt">
-        <div className="nas-container">
-          <div className="nas-section-header">
+      {/* 2. Why Proprietors Switch (Full-Bleed Split) */}
+      <section id="why-nas" className="nas-section-alt nas-why-split">
+        <div className="nas-why-content">
+          <div className="nas-section-header nas-why-header">
             <h2>One Platform. Every School Workflow.</h2>
             <p>
-              Single-purpose attendance tools only solve half the problem—leaving your bursar in
-              spreadsheets and your academics team in manual broadsheets. Neotro gives you{' '}
-              <strong>smartphone-based check-ins</strong> <em>plus</em> the complete school ERP.
+              Parents upload payment invoices on the portal, bursars or accountants verify to clear
+              students immediately, and receipts are sent by email—alongside smartphone QR
+              attendance and daily proprietor reports.
             </p>
           </div>
 
-          <div className="nas-why-split">
-            <div className="nas-table-wrap">
-              <table className="nas-comparison-table">
-                <thead>
-                  <tr>
-                    <th>What You Need</th>
-                    <th>Typical / Partial Setups</th>
-                    <th className="nas-col-highlight">Neotro Academic System (NAS)</th>
+          <div className="nas-table-wrap">
+            <table className="nas-comparison-table">
+              <thead>
+                <tr>
+                  <th>What You Need</th>
+                  <th>Typical / Partial Setups</th>
+                  <th className="nas-col-highlight">Neotro Academic System (NAS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.feature}>
+                    <td className="nas-feature-cell">{row.feature}</td>
+                    <td className="nas-competitor-cell">{row.competitor}</td>
+                    <td className="nas-col-highlight nas-nas-cell">
+                      <CheckCircle2 size={16} />
+                      <span>{row.nas}</span>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {COMPARISON_ROWS.map((row) => (
-                    <tr key={row.feature}>
-                      <td className="nas-feature-cell">{row.feature}</td>
-                      <td className="nas-competitor-cell">{row.competitor}</td>
-                      <td className="nas-col-highlight nas-nas-cell">
-                        <CheckCircle2 size={16} />
-                        <span>{row.nas}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="nas-handshake-card">
-              <img
-                src="/images/nas-handshake-hands.jpg"
-                alt="School proprietor and Neotro partnership handshake"
-                className="nas-handshake-img"
-              />
-              <div className="nas-handshake-badge">
-                Zero Hardware Capex · Term-Ready Partnership
-              </div>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </div>
+
+        <div className="nas-why-media">
+          <img
+            src="/images/nas-handshake-hands.jpg"
+            alt="School proprietor and Neotro partnership handshake"
+          />
         </div>
       </section>
 
