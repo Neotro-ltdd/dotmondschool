@@ -46,40 +46,50 @@ const COMPARISON_ROWS = [
 const CORE_MODULES = [
   {
     icon: Smartphone,
-    title: 'Smartphone Attendance & Teacher Accountability',
+    title: 'Attendance System',
     points: [
-      'Teachers scan IDs directly from their phones—no biometric machines, gate kiosks, or extra capex.',
+      'Teachers scan IDs directly from existing smartphones—no biometric machines, gate kiosks, or extra capex.',
       'Tracks check-ins, punctuality, and class-level logs with verifiable records.',
-      'Proprietor Daily & Weekly Reports: Spot chronic lateness, missing registers, and weekly trends early.',
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: 'Reporting System',
+    points: [
+      'Daily and weekly proprietor digests covering attendance compliance and class activity.',
+      'Spot chronic lateness, missing registers, and weekly trends early from one view.',
     ],
   },
   {
     icon: MessageSquare,
-    title: 'Instant Multi-Channel Parent Communication',
+    title: 'Notification System',
     points: [
-      'Automated arrival, departure, and absence updates over WhatsApp, SMS, and Email.',
-      'Keeps busy parents informed without forcing your front desk to send manual broadcast lists.',
+      'Automated updates via email and in-app mobile notifications—parents choose their preferred available option.',
+      'Removes the need for manual front-desk broadcast lists.',
     ],
   },
   {
     icon: FileSpreadsheet,
     title: 'Result & Broadsheet Engine',
     points: [
-      'Real-time Continuous Assessment (CA) calculation, term broadsheets, principal digital signature authorization, and exportable PDF report cards.',
+      'Real-time Continuous Assessment (CA) calculation, term broadsheets, and principal digital sign-off.',
+      'Exportable PDF report cards ready for immediate parent delivery.',
     ],
   },
   {
     icon: CreditCard,
-    title: 'Cashless Fee Portal & Revenue Visibility',
+    title: 'Fee Verification & Fee-Gated Results',
     points: [
-      'Online tuition collection, automated invoicing, instant digital receipts, and per-student revenue tracking for the bursar and proprietor.',
+      'Invoicing, payment-proof verification by the bursar/accountant, and automated fee reminders as schools need them.',
+      'Results are tied to fee clearance: cleared students trigger instant inbox result delivery, while uncleared fees hold result notifications until settled.',
     ],
   },
   {
     icon: ShieldCheck,
-    title: 'Admissions, Profiles & Exit Clearances',
+    title: 'Admissions, Status & Transfer Records',
     points: [
-      'Manage Nursery through SS 3 records, branded ID cards, disciplinary notes, and controlled exit approvals in one place.',
+      'Complete lifecycle from admission flow and branded ID cards to active student status (Nursery to SS 3).',
+      'Maintains clean academic and status records to help transferring students settle smoothly into new schools.',
     ],
   },
 ];
@@ -251,10 +261,21 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Core Modules */}
-      <section id="modules" className="nas-section">
+      {/* 3. Core Modules (Blurred Glassmorphic 3x2 Grid) */}
+      <section id="modules" className="nas-modules-glass-section">
+        <img
+          src="/images/nas-campus-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          className="nas-modules-bg"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+        <div className="nas-modules-scrim" aria-hidden="true" />
+
         <div className="nas-container">
-          <div className="nas-section-header">
+          <div className="nas-section-header nas-modules-header">
             <h2>Everything Your School Needs—Unified</h2>
             <p>
               Built for Nigerian Nursery, Primary, and Secondary schools that want accountability
