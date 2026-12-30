@@ -834,3 +834,540 @@
     gap: 2rem;
   }
 }
+
+/* ===== SPLIT HERO + INTERACTIVE QR DEMO ===== */
+.nas-split-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0;
+  background-color: #16241d;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 25%, rgba(26, 94, 63, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(168, 148, 110, 0.25) 0%, transparent 60%),
+    linear-gradient(135deg, #1b2e24 0%, #24332a 42%, #1d2b24 100%);
+  color: #ffffff;
+}
+
+.nas-bokeh {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.nas-bokeh-1 {
+  width: 320px;
+  height: 320px;
+  background: rgba(16, 185, 129, 0.35);
+  top: -40px;
+  left: -60px;
+}
+
+.nas-bokeh-2 {
+  width: 360px;
+  height: 360px;
+  background: rgba(5, 150, 105, 0.3);
+  bottom: -80px;
+  right: 0;
+}
+
+.nas-split-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+
+.nas-split-glass-panel {
+  background: rgba(18, 65, 45, 0.52);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.42);
+}
+
+.nas-split-h1 {
+  margin: 0;
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.nas-split-sub {
+  margin: 1rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(236, 253, 245, 0.85);
+}
+
+.nas-split-pills {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.nas-split-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.nas-split-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
+.nas-split-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nas-split-ctas {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nas-btn-emerald {
+  background: #10b981;
+  color: #022c22;
+  font-weight: 700;
+}
+
+.nas-btn-emerald:hover {
+  background: #34d399;
+}
+
+.nas-split-trust {
+  margin: 1.25rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(209, 250, 229, 0.75);
+}
+
+/* Interactive Demo Frame */
+.nas-demo-frame {
+  background: rgba(11, 28, 21, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 243, 208, 0.22);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.58);
+}
+
+.nas-demo-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.15rem;
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nas-demo-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.nas-demo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.nas-demo-scene-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.nas-demo-stage {
+  position: relative;
+  height: 390px;
+  background: linear-gradient(135deg, #0f291e 0%, #133325 50%, #0b1f17 100%);
+  overflow: hidden;
+}
+
+.nas-demo-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.nas-demo-scene.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.nas-phone-frame {
+  position: relative;
+  width: 245px;
+  height: 330px;
+  border-radius: 32px;
+  background: #020617;
+  padding: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.nas-phone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #0f172a;
+  z-index: 5;
+}
+
+.nas-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.nas-scan-screen {
+  background: linear-gradient(180deg, #1e293b 0%, #022c22 50%, #0f172a 100%);
+  gap: 0.65rem;
+}
+
+.nas-scan-hint {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+
+.nas-id-card {
+  position: relative;
+  width: 168px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 12px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nas-id-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #0f5132;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.25rem;
+}
+
+.nas-id-back {
+  background: #ecfdf5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.nas-id-qr {
+  color: #0f172a;
+  padding: 0.25rem;
+}
+
+.nas-id-foot {
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.25rem;
+}
+
+.nas-id-foot strong {
+  display: block;
+  font-size: 0.65rem;
+}
+
+.nas-id-foot span {
+  font-size: 0.55rem;
+  color: #64748b;
+}
+
+.nas-scan-laser {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: #34d399;
+  box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.85);
+  animation: nasLaserSweep 2s ease-in-out infinite;
+}
+
+@keyframes nasLaserSweep {
+  0%, 100% { top: 15%; }
+  50% { top: 82%; }
+}
+
+.nas-scan-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+}
+
+.nas-verified-card {
+  width: 100%;
+  max-width: 295px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  border-radius: 22px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.nas-verified-circle {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.55);
+}
+
+.nas-verified-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #6ee7b7;
+}
+
+.nas-verified-card h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.nas-verified-meta {
+  margin-top: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 0.76rem;
+}
+
+.nas-verified-meta strong {
+  display: block;
+}
+
+.nas-verified-meta span {
+  color: rgba(209, 250, 229, 0.78);
+  font-size: 0.68rem;
+}
+
+.nas-verified-time {
+  text-align: right;
+}
+
+.nas-verified-time strong {
+  color: #34d399;
+}
+
+.nas-lock-screen {
+  background: linear-gradient(180deg, #0f3d2a 0%, #132920 55%, #08120e 100%);
+  justify-content: space-between;
+  padding-top: 2.25rem;
+}
+
+.nas-lock-time {
+  text-align: center;
+}
+
+.nas-lock-time span {
+  display: block;
+  font-size: 0.68rem;
+  color: rgba(209, 250, 229, 0.8);
+}
+
+.nas-lock-time strong {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.nas-push-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border-radius: 14px;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.nas-push-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  color: #475569;
+}
+
+.nas-push-title {
+  margin-top: 0.2rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.nas-push-card p {
+  margin: 0.2rem 0 0;
+  font-size: 0.68rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.nas-lock-foot {
+  font-size: 0.65rem;
+  color: rgba(209, 250, 229, 0.75);
+}
+
+.nas-demo-controls {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nas-demo-progress {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.nas-demo-progress-fill {
+  height: 100%;
+  background: #34d399;
+  transition: width 0.08s linear;
+}
+
+.nas-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nas-demo-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nas-demo-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nas-demo-caption {
+  font-size: 0.72rem;
+  color: rgba(209, 250, 229, 0.78);
+  margin-left: 0.25rem;
+}
+
+.nas-demo-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nas-demo-dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nas-demo-dot-btn.active {
+  width: 22px;
+  background: #34d399;
+}
+
+@media (max-width: 960px) {
+  .nas-split-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nas-split-pills {
+    grid-template-columns: 1fr;
+  }
+}

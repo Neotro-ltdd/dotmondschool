@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Smartphone,
@@ -17,6 +17,9 @@ import {
   GraduationCap,
   Settings,
   ArrowUpRight,
+  Play,
+  Pause,
+  RotateCcw,
 } from 'lucide-react';
 import './NeotroB2BLanding.css';
 
@@ -113,8 +116,44 @@ const FAQS = [
   },
 ];
 
+const DEMO_SCENES = [
+  { label: '1/3 · Scan Student ID', duration: 3600 },
+  { label: '2/3 · Clock-In Verified', duration: 2900 },
+  { label: '3/3 · Parent Notified', duration: 4200 },
+];
+
 export const NeotroB2BLanding: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [currentScene, setCurrentScene] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    let last = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      setElapsed((prev) => {
+        const next = prev + dt;
+        if (next >= DEMO_SCENES[currentScene].duration) {
+          setCurrentScene((s) => (s + 1) % DEMO_SCENES.length);
+          return 0;
+        }
+        return next;
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPlaying, currentScene]);
+
+  const totalDuration = DEMO_SCENES.reduce((acc, s) => acc + s.duration, 0);
+  const elapsedBefore = DEMO_SCENES.slice(0, currentScene).reduce((acc, s) => acc + s.duration, 0);
+  const progressPct = Math.min(100, ((elapsedBefore + elapsed) / totalDuration) * 100);
 
   return (
     <div className="nas-page">
@@ -156,58 +195,189 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </header>
 
-      {/* 1. Glassmorphic Hero Section */}
-      <section className="nas-hero-glass">
-        <img
-          src="/images/nas-campus-hero.jpg"
-          alt="Nigerian secondary school students walking across a modern school courtyard"
-          className="nas-hero-bg"
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
-          }}
-        />
-        <div className="nas-hero-scrim" aria-hidden="true" />
+      {/* 1. Split Hero + Interactive QR Clock-In Demo */}
+      <section className="nas-split-hero">
+        <div className="nas-bokeh nas-bokeh-1" aria-hidden="true" />
+        <div className="nas-bokeh nas-bokeh-2" aria-hidden="true" />
 
-        <div className="nas-glass-card">
-          <h1 className="nas-glass-h1">The Complete Operating System for Your School.</h1>
+        <div className="nas-container nas-split-hero-grid">
+          {/* Left: Frosted Emerald Glass Panel */}
+          <div className="nas-split-glass-panel">
+            <h1 className="nas-split-h1">The Complete Operating System for Your School.</h1>
 
-          <p className="nas-glass-sub">
-            Manage QR attendance, automated fee collection, CA broadsheets, and daily proprietor
-            reports from any phone—no hardware required.
-          </p>
+            <p className="nas-split-sub">
+              Manage QR attendance, automated fee collection, CA broadsheets, and daily proprietor
+              reports from any phone—no hardware required.
+            </p>
 
-          <div className="nas-glass-tiles">
-            <a href="#modules" className="nas-glass-tile">
-              <GraduationCap size={30} />
-              <span>ATTENDANCE &amp; PORTAL</span>
-            </a>
-            <a href="#modules" className="nas-glass-tile">
-              <BookOpen size={30} />
-              <span>ACADEMICS &amp; CA</span>
-            </a>
-            <a href="#modules" className="nas-glass-tile">
-              <Settings size={30} />
-              <span>PROPRIETOR REPORTS</span>
-            </a>
+            <div className="nas-split-pills">
+              <a href="#modules" className="nas-split-pill">
+                <span className="nas-split-pill-icon">
+                  <GraduationCap size={16} />
+                </span>
+                <span>ATTENDANCE &amp; PORTAL</span>
+              </a>
+              <a href="#modules" className="nas-split-pill">
+                <span className="nas-split-pill-icon">
+                  <BookOpen size={16} />
+                </span>
+                <span>ACADEMICS &amp; CA</span>
+              </a>
+              <a href="#modules" className="nas-split-pill">
+                <span className="nas-split-pill-icon">
+                  <Settings size={16} />
+                </span>
+                <span>PROPRIETOR REPORTS</span>
+              </a>
+            </div>
+
+            <div className="nas-split-ctas">
+              <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-emerald nas-btn-lg">
+                Book a Proprietor Demo <ArrowRight size={17} />
+              </Link>
+              <a
+                href="https://neotro-portal.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nas-btn nas-btn-glass-outline nas-btn-lg"
+              >
+                See Live School Portal <ArrowUpRight size={17} />
+              </a>
+            </div>
+
+            <p className="nas-split-trust">
+              Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
+            </p>
           </div>
 
-          <div className="nas-glass-ctas">
-            <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
-              Book a Proprietor Demo <ArrowRight size={17} />
-            </Link>
-            <a
-              href="https://neotro-portal.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nas-btn nas-btn-glass-outline nas-btn-lg"
-            >
-              See Live School Portal <ArrowUpRight size={17} />
-            </a>
-          </div>
+          {/* Right: Interactive 3-Scene QR Clock-In Simulation */}
+          <div className="nas-demo-frame">
+            <div className="nas-demo-topbar">
+              <div className="nas-demo-live">
+                <span className="nas-demo-dot" />
+                <span>Demo Preview</span>
+              </div>
+              <span className="nas-demo-scene-pill">{DEMO_SCENES[currentScene].label}</span>
+            </div>
 
-          <p className="nas-glass-trust">
-            Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
-          </p>
+            <div className="nas-demo-stage">
+              {/* Scene 1: Scan ID Card */}
+              <div className={`nas-demo-scene ${currentScene === 0 ? 'active' : ''}`}>
+                <div className="nas-phone-frame">
+                  <div className="nas-phone-notch" />
+                  <div className="nas-phone-screen nas-scan-screen">
+                    <span className="nas-scan-hint">Point camera at ID QR code</span>
+                    <div className="nas-id-card">
+                      <div className="nas-id-head">
+                        <span>Neotro Academic</span>
+                        <span className="nas-id-back">Back</span>
+                      </div>
+                      <div className="nas-id-qr">
+                        <QrCode size={72} strokeWidth={1.6} />
+                      </div>
+                      <div className="nas-id-foot">
+                        <strong>John Jnr · JSS 2</strong>
+                        <span>ID: NAS-2026-0419</span>
+                      </div>
+                      <div className="nas-scan-laser" />
+                    </div>
+                    <span className="nas-scan-pill">Scanning QR code...</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Scene 2: Verified Tick */}
+              <div className={`nas-demo-scene ${currentScene === 1 ? 'active' : ''}`}>
+                <div className="nas-verified-card">
+                  <div className="nas-verified-circle">
+                    <CheckCircle2 size={40} />
+                  </div>
+                  <span className="nas-verified-eyebrow">SCAN SUCCESSFUL</span>
+                  <h3>Verified! Clock-in Recorded</h3>
+                  <div className="nas-verified-meta">
+                    <div>
+                      <strong>John Jnr · JSS 2</strong>
+                      <span>Morning Gate Check-In</span>
+                    </div>
+                    <div className="nas-verified-time">
+                      <strong>07:42 AM</strong>
+                      <span>On Time</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Scene 3: Parent Notification */}
+              <div className={`nas-demo-scene ${currentScene === 2 ? 'active' : ''}`}>
+                <div className="nas-phone-frame">
+                  <div className="nas-phone-notch" />
+                  <div className="nas-phone-screen nas-lock-screen">
+                    <div className="nas-lock-time">
+                      <span>Wednesday, Dec 30</span>
+                      <strong>07:42</strong>
+                    </div>
+                    <div className="nas-push-card">
+                      <div className="nas-push-top">
+                        <strong>Neotro Academic System</strong>
+                        <span>now</span>
+                      </div>
+                      <div className="nas-push-title">Attendance Alert</div>
+                      <p>
+                        Your child, <strong>John Jnr</strong>, has clocked in to school at{' '}
+                        <strong>07:42 AM</strong>.
+                      </p>
+                    </div>
+                    <span className="nas-lock-foot">Instant Parent Email &amp; Push Alert</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="nas-demo-controls">
+              <div className="nas-demo-progress">
+                <div className="nas-demo-progress-fill" style={{ width: `${progressPct}%` }} />
+              </div>
+              <div className="nas-demo-bar">
+                <div className="nas-demo-btns">
+                  <button
+                    type="button"
+                    aria-label={isPlaying ? 'Pause demo' : 'Play demo'}
+                    className="nas-demo-icon-btn"
+                    onClick={() => setIsPlaying((p) => !p)}
+                  >
+                    {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Replay demo"
+                    className="nas-demo-icon-btn"
+                    onClick={() => {
+                      setCurrentScene(0);
+                      setElapsed(0);
+                      setIsPlaying(true);
+                    }}
+                  >
+                    <RotateCcw size={14} />
+                  </button>
+                  <span className="nas-demo-caption">QR Clock-In Workflow</span>
+                </div>
+                <div className="nas-demo-dots">
+                  {DEMO_SCENES.map((s, idx) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      aria-label={s.label}
+                      className={`nas-demo-dot-btn ${currentScene === idx ? 'active' : ''}`}
+                      onClick={() => {
+                        setCurrentScene(idx);
+                        setElapsed(0);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
