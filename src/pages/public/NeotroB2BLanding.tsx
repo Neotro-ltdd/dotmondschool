@@ -195,10 +195,17 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </header>
 
-      {/* 1. Split Hero + Interactive QR Clock-In Demo */}
+      {/* 1. Split Hero + Campus Background + Video Demo */}
       <section className="nas-split-hero">
-        <div className="nas-bokeh nas-bokeh-1" aria-hidden="true" />
-        <div className="nas-bokeh nas-bokeh-2" aria-hidden="true" />
+        <img
+          src="/images/nas-campus-hero.jpg"
+          alt="Nigerian secondary school students walking across a modern school courtyard"
+          className="nas-split-hero-bg"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+        <div className="nas-split-hero-scrim" aria-hidden="true" />
 
         <div className="nas-container nas-split-hero-grid">
           {/* Left: Frosted Emerald Glass Panel */}
@@ -250,133 +257,17 @@ export const NeotroB2BLanding: React.FC = () => {
             </p>
           </div>
 
-          {/* Right: Interactive 3-Scene QR Clock-In Simulation */}
-          <div className="nas-demo-frame">
-            <div className="nas-demo-topbar">
-              <div className="nas-demo-live">
-                <span className="nas-demo-dot" />
-                <span>Demo Preview</span>
-              </div>
-              <span className="nas-demo-scene-pill">{DEMO_SCENES[currentScene].label}</span>
-            </div>
-
-            <div className="nas-demo-stage">
-              {/* Scene 1: Scan ID Card */}
-              <div className={`nas-demo-scene ${currentScene === 0 ? 'active' : ''}`}>
-                <div className="nas-phone-frame">
-                  <div className="nas-phone-notch" />
-                  <div className="nas-phone-screen nas-scan-screen">
-                    <span className="nas-scan-hint">Point camera at ID QR code</span>
-                    <div className="nas-id-card">
-                      <div className="nas-id-head">
-                        <span>Neotro Academic</span>
-                        <span className="nas-id-back">Back</span>
-                      </div>
-                      <div className="nas-id-qr">
-                        <QrCode size={72} strokeWidth={1.6} />
-                      </div>
-                      <div className="nas-id-foot">
-                        <strong>John Jnr · JSS 2</strong>
-                        <span>ID: NAS-2026-0419</span>
-                      </div>
-                      <div className="nas-scan-laser" />
-                    </div>
-                    <span className="nas-scan-pill">Scanning QR code...</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Scene 2: Verified Tick */}
-              <div className={`nas-demo-scene ${currentScene === 1 ? 'active' : ''}`}>
-                <div className="nas-verified-card">
-                  <div className="nas-verified-circle">
-                    <CheckCircle2 size={40} />
-                  </div>
-                  <span className="nas-verified-eyebrow">SCAN SUCCESSFUL</span>
-                  <h3>Verified! Clock-in Recorded</h3>
-                  <div className="nas-verified-meta">
-                    <div>
-                      <strong>John Jnr · JSS 2</strong>
-                      <span>Morning Gate Check-In</span>
-                    </div>
-                    <div className="nas-verified-time">
-                      <strong>07:42 AM</strong>
-                      <span>On Time</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Scene 3: Parent Notification */}
-              <div className={`nas-demo-scene ${currentScene === 2 ? 'active' : ''}`}>
-                <div className="nas-phone-frame">
-                  <div className="nas-phone-notch" />
-                  <div className="nas-phone-screen nas-lock-screen">
-                    <div className="nas-lock-time">
-                      <span>Wednesday, Dec 30</span>
-                      <strong>07:42</strong>
-                    </div>
-                    <div className="nas-push-card">
-                      <div className="nas-push-top">
-                        <strong>Neotro Academic System</strong>
-                        <span>now</span>
-                      </div>
-                      <div className="nas-push-title">Attendance Alert</div>
-                      <p>
-                        Your child, <strong>John Jnr</strong>, has clocked in to school at{' '}
-                        <strong>07:42 AM</strong>.
-                      </p>
-                    </div>
-                    <span className="nas-lock-foot">Instant Parent Email &amp; Push Alert</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="nas-demo-controls">
-              <div className="nas-demo-progress">
-                <div className="nas-demo-progress-fill" style={{ width: `${progressPct}%` }} />
-              </div>
-              <div className="nas-demo-bar">
-                <div className="nas-demo-btns">
-                  <button
-                    type="button"
-                    aria-label={isPlaying ? 'Pause demo' : 'Play demo'}
-                    className="nas-demo-icon-btn"
-                    onClick={() => setIsPlaying((p) => !p)}
-                  >
-                    {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Replay demo"
-                    className="nas-demo-icon-btn"
-                    onClick={() => {
-                      setCurrentScene(0);
-                      setElapsed(0);
-                      setIsPlaying(true);
-                    }}
-                  >
-                    <RotateCcw size={14} />
-                  </button>
-                  <span className="nas-demo-caption">QR Clock-In Workflow</span>
-                </div>
-                <div className="nas-demo-dots">
-                  {DEMO_SCENES.map((s, idx) => (
-                    <button
-                      key={s.label}
-                      type="button"
-                      aria-label={s.label}
-                      className={`nas-demo-dot-btn ${currentScene === idx ? 'active' : ''}`}
-                      onClick={() => {
-                        setCurrentScene(idx);
-                        setElapsed(0);
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Right: Generated Hero Demo Video */}
+          <div className="nas-hero-video-frame">
+            <video
+              src="/videos/nas-hero-demo.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              className="nas-hero-video"
+            />
           </div>
         </div>
       </section>

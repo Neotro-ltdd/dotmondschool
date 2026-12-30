@@ -875,6 +875,29 @@
   right: 0;
 }
 
+.nas-split-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(8px);
+  transform: scale(1.04);
+  z-index: 0;
+}
+
+.nas-split-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 24, 18, 0.24) 0%,
+    rgba(6, 24, 18, 0.42) 100%
+  );
+  z-index: 1;
+}
+
 .nas-split-hero-grid {
   position: relative;
   z-index: 2;
@@ -885,13 +908,33 @@
 }
 
 .nas-split-glass-panel {
-  background: rgba(18, 65, 45, 0.52);
+  background: rgba(11, 38, 28, 0.36);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(167, 243, 208, 0.24);
+  border: 1.5px solid rgba(110, 231, 183, 0.42);
   border-radius: 24px;
   padding: 2.25rem;
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.42);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.nas-hero-video-frame {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid rgba(110, 231, 183, 0.38);
+  background: rgba(11, 28, 21, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.5);
+}
+
+.nas-hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .nas-split-h1 {
