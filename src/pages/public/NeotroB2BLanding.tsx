@@ -122,27 +122,11 @@ export const NeotroB2BLanding: React.FC = () => {
       <header className="nas-nav">
         <div className="nas-container nas-nav-inner">
           <a href="#" className="nas-brand">
-            <svg
+            <img
+              src="/images/nas-logo.png"
+              alt="Neotro Academic System (NAS)"
               className="nas-brand-logo"
-              viewBox="0 0 44 44"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M5 13V8C5 6.34315 6.34315 5 8 5H13M31 5H36C37.6569 5 39 6.34315 39 8V13M39 31V36C39 37.6569 37.6569 39 36 39H31M13 39H8C6.34315 39 5 37.6569 5 36V31"
-                stroke="#0F5132"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M22 14.5C19.5 13 15.5 12.5 12 13.2V28.5C15.5 27.8 19.5 28.3 22 30M22 14.5C24.5 13 28.5 12.5 32 13.2V28.5C28.5 27.8 24.5 28.3 22 30M22 14.5V30"
-                stroke="#0F5132"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            />
             <div>
               <span className="nas-brand-name">Neotro Academic System</span>
               <span className="nas-brand-sub">NAS</span>
@@ -236,36 +220,49 @@ export const NeotroB2BLanding: React.FC = () => {
       <section id="why-nas" className="nas-section nas-section-alt">
         <div className="nas-container">
           <div className="nas-section-header">
-            <h2>Why Buy a Standalone Scanner When You Can Run the Whole School?</h2>
+            <h2>One Platform. Every School Workflow.</h2>
             <p>
-              Single-purpose attendance apps only solve half the problem—leaving your bursar in
+              Single-purpose attendance tools only solve half the problem—leaving your bursar in
               spreadsheets and your academics team in manual broadsheets. Neotro gives you{' '}
               <strong>smartphone-based check-ins</strong> <em>plus</em> the complete school ERP.
             </p>
           </div>
 
-          <div className="nas-table-wrap">
-            <table className="nas-comparison-table">
-              <thead>
-                <tr>
-                  <th>What You Need</th>
-                  <th>Standalone Scan Apps (e.g., mSAC)</th>
-                  <th className="nas-col-highlight">Neotro Academic System (NAS)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature}>
-                    <td className="nas-feature-cell">{row.feature}</td>
-                    <td className="nas-competitor-cell">{row.competitor}</td>
-                    <td className="nas-col-highlight nas-nas-cell">
-                      <CheckCircle2 size={16} />
-                      <span>{row.nas}</span>
-                    </td>
+          <div className="nas-why-split">
+            <div className="nas-table-wrap">
+              <table className="nas-comparison-table">
+                <thead>
+                  <tr>
+                    <th>What You Need</th>
+                    <th>Typical / Partial Setups</th>
+                    <th className="nas-col-highlight">Neotro Academic System (NAS)</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature}>
+                      <td className="nas-feature-cell">{row.feature}</td>
+                      <td className="nas-competitor-cell">{row.competitor}</td>
+                      <td className="nas-col-highlight nas-nas-cell">
+                        <CheckCircle2 size={16} />
+                        <span>{row.nas}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="nas-handshake-card">
+              <img
+                src="/images/nas-handshake-hands.jpg"
+                alt="School proprietor and Neotro partnership handshake"
+                className="nas-handshake-img"
+              />
+              <div className="nas-handshake-badge">
+                Zero Hardware Capex · Term-Ready Partnership
+              </div>
+            </div>
           </div>
         </div>
       </section>
