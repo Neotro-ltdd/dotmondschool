@@ -169,11 +169,6 @@ export const NeotroB2BLanding: React.FC = () => {
         <div className="nas-hero-scrim" aria-hidden="true" />
 
         <div className="nas-glass-card">
-          <div className="nas-glass-eyebrow">
-            <QrCode size={14} />
-            <span>ZERO-HARDWARE ATTENDANCE · FULL SCHOOL ERP</span>
-          </div>
-
           <h1 className="nas-glass-h1">The Complete Operating System for Your School.</h1>
 
           <p className="nas-glass-sub">
