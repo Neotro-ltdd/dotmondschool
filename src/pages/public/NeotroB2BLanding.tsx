@@ -414,12 +414,6 @@ export const NeotroB2BLanding: React.FC = () => {
       <footer className="nas-footer">
         <div className="nas-container nas-footer-inner">
           <span>© {new Date().getFullYear()} Neotro Academic System (NAS). All rights reserved.</span>
-          <div className="nas-footer-links">
-            <Link to="/neotro-login">School Login</Link>
-            <a href="https://neotro-portal.vercel.app/" target="_blank" rel="noopener noreferrer">
-              Demo Portal
-            </a>
-          </div>
         </div>
       </footer>
     </div>
