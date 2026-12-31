@@ -217,24 +217,33 @@ export const NeotroB2BLanding: React.FC = () => {
               reports from any phone—no hardware required.
             </p>
 
-            <div className="nas-split-pills">
-              <a href="#modules" className="nas-split-pill">
-                <span className="nas-split-pill-icon">
-                  <GraduationCap size={16} />
+            <div className="nas-split-highlights">
+              <a href="#modules" className="nas-split-highlight">
+                <span className="nas-split-highlight-icon">
+                  <GraduationCap size={18} />
                 </span>
-                <span>ATTENDANCE &amp; PORTAL</span>
+                <div>
+                  <strong>Attendance &amp; Portal</strong>
+                  <span>QR gate &amp; class logs</span>
+                </div>
               </a>
-              <a href="#modules" className="nas-split-pill">
-                <span className="nas-split-pill-icon">
-                  <BookOpen size={16} />
+              <a href="#modules" className="nas-split-highlight">
+                <span className="nas-split-highlight-icon">
+                  <BookOpen size={18} />
                 </span>
-                <span>ACADEMICS &amp; CA</span>
+                <div>
+                  <strong>Academics &amp; CA</strong>
+                  <span>Broadsheets &amp; sign-off</span>
+                </div>
               </a>
-              <a href="#modules" className="nas-split-pill">
-                <span className="nas-split-pill-icon">
-                  <Settings size={16} />
+              <a href="#modules" className="nas-split-highlight">
+                <span className="nas-split-highlight-icon">
+                  <Settings size={18} />
                 </span>
-                <span>PROPRIETOR REPORTS</span>
+                <div>
+                  <strong>Proprietor Reports</strong>
+                  <span>Daily &amp; weekly digests</span>
+                </div>
               </a>
             </div>
 
@@ -248,12 +257,12 @@ export const NeotroB2BLanding: React.FC = () => {
                 rel="noopener noreferrer"
                 className="nas-btn nas-btn-glass-outline nas-btn-lg"
               >
-                See Live School Portal <ArrowUpRight size={17} />
+                See Live School Portal <ArrowRight size={17} />
               </a>
             </div>
 
             <p className="nas-split-trust">
-              Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
+              Built for Nigerian schools · Multi-campus ready · Email &amp; App Alerts
             </p>
           </div>
 

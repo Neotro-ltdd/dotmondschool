@@ -891,9 +891,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(6, 24, 18, 0.24) 0%,
-    rgba(6, 24, 18, 0.42) 100%
+    90deg,
+    rgba(5, 22, 16, 0.72) 0%,
+    rgba(5, 22, 16, 0.48) 55%,
+    rgba(5, 22, 16, 0.3) 100%
   );
   z-index: 1;
 }
@@ -967,11 +968,55 @@
   color: rgba(236, 253, 245, 0.9);
 }
 
-.nas-split-pills {
-  margin-top: 0.5rem;
+.nas-split-highlights {
+  margin-top: 0.25rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nas-split-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.nas-split-highlight:hover {
+  opacity: 0.85;
+}
+
+.nas-split-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #6ee7b7;
+  flex-shrink: 0;
+}
+
+.nas-split-highlight strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.nas-split-highlight span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  color: rgba(236, 253, 245, 0.75);
 }
 
 .nas-split-pill {
