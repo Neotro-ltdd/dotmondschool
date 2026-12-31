@@ -460,13 +460,13 @@ export const NeotroB2BLanding: React.FC = () => {
                 Schedule a Live Walkthrough <ArrowRight size={17} />
               </Link>
               <a
-                href="https://wa.me/2349068691062"
+                href="https://wa.me/2348030930762"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nas-cta-btn-whatsapp"
               >
                 <MessageSquare size={17} />
-                Chat on WhatsApp: 09068691062
+                Chat on WhatsApp: +2348030930762
               </a>
               <a
                 href="https://neotro-portal.vercel.app/"
@@ -483,9 +483,26 @@ export const NeotroB2BLanding: React.FC = () => {
 
       <footer className="nas-footer">
         <div className="nas-container nas-footer-inner">
-          <span>© {new Date().getFullYear()} Neotro Academic System (NAS). All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} Neotro Academic System (NAS) ·{' '}
+            <a href="https://www.neotroltd.com/" target="_blank" rel="noopener noreferrer">
+              Neotro Ltd
+            </a>
+          </span>
         </div>
       </footer>
+
+      {/* Floating WhatsApp Chat Button */}
+      <a
+        href="https://wa.me/2348030930762"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Neotro on WhatsApp"
+        className="nas-whatsapp-float"
+      >
+        <MessageSquare size={22} />
+        <span>Chat on WhatsApp</span>
+      </a>
     </div>
   );
 };
