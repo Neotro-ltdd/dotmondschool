@@ -156,7 +156,7 @@ export default function ReportCard({ studentId, session, term, onClose, isInline
 
   const isSecondary = data.className?.includes('JSS') || data.className?.includes('SS');
 
-  const logoSrc = data.schoolLogoUrl ? getFullUrl(data.schoolLogoUrl) : (logoUrl ? getFullUrl(logoUrl) : '/images/dotmond-logo-1.png');
+  const logoSrc = data.schoolLogoUrl ? getFullUrl(data.schoolLogoUrl) : (logoUrl ? getFullUrl(logoUrl) : '/images/nas-logo.png');
 
   const sheetContent = (
     <div className="result-sheet-container">
@@ -185,7 +185,7 @@ export default function ReportCard({ studentId, session, term, onClose, isInline
             alt="Watermark"
             className="watermark-image"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = '/images/dotmond-logo-1.png';
+              (e.target as HTMLImageElement).src = '/images/nas-logo.png';
             }}
           />
         </div>
@@ -196,7 +196,7 @@ export default function ReportCard({ studentId, session, term, onClose, isInline
               src={logoSrc}
               alt={data.schoolName || 'School Logo'}
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/images/dotmond-logo-1.png';
+                (e.target as HTMLImageElement).src = '/images/nas-logo.png';
               }}
             />
           </div>

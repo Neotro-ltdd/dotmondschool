@@ -36,7 +36,7 @@ const defaultFeatures: TenantFeatures = {
 
 const TenantContext = createContext<TenantContextType>({
   schoolName: 'Dotmond School',
-  logoUrl: '/images/dotmond-logo-1.png',
+  logoUrl: '/images/nas-logo.png',
   primaryColor: '#007bff',
   secondaryColor: '#cfecf7',
   idCardTemplate: 'Vertical CR80',
@@ -51,7 +51,7 @@ export const TenantProvider = ({ children }: { children: ReactNode }) => {
   const defaultSecondary = isNeotroBranding ? '#B2CEB6' : '#cfecf7';
 
   const [schoolName, setSchoolName] = useState(isNeotroBranding ? 'Neotro Academy' : 'Dotmond School');
-  const [logoUrl, setLogoUrl] = useState<string | null>('/images/dotmond-logo-1.png');
+  const [logoUrl, setLogoUrl] = useState<string | null>('/images/nas-logo.png');
   const [primaryColor, setPrimaryColor] = useState(defaultPrimary);
   const [secondaryColor, setSecondaryColor] = useState(defaultSecondary);
   const [idCardTemplate, setIdCardTemplate] = useState('Vertical CR80');
@@ -78,7 +78,7 @@ export const TenantProvider = ({ children }: { children: ReactNode }) => {
             const fullLogo = details.logoUrl.startsWith('http') ? details.logoUrl : `${API_ROOT}${details.logoUrl}`;
             setLogoUrl(fullLogo);
           } else {
-            setLogoUrl(isNeotro ? null : '/images/dotmond-logo-1.png');
+            setLogoUrl('/images/nas-logo.png');
           }
           
           const activePrimary = details.primaryColor || (isNeotro ? '#1B5E4B' : '#000080');
