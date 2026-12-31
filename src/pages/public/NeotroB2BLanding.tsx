@@ -409,21 +409,74 @@ export const NeotroB2BLanding: React.FC = () => {
 
       {/* 6. Bottom Conversion Block */}
       <section className="nas-cta-banner">
-        <div className="nas-container nas-cta-inner">
-          <BarChart3 size={34} className="nas-cta-icon" />
-          <h2>Replace Paper Registers Without Buying Hardware—or Settling for a Partial Tool.</h2>
-          <div className="nas-hero-ctas nas-cta-center">
-            <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-white nas-btn-lg">
-              Schedule a Live Walkthrough <ArrowRight size={17} />
-            </Link>
-            <a
-              href="https://neotro-portal.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nas-btn nas-btn-outline-white nas-btn-lg"
-            >
-              Explore Demo Portal <ExternalLink size={16} />
-            </a>
+        <img
+          src="/images/nas-campus-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          className="nas-modules-bg"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+        <div className="nas-modules-scrim" aria-hidden="true" />
+
+        <div className="nas-container nas-cta-card">
+          <div className="nas-cta-metrics">
+            <div className="nas-cta-metric">
+              <strong>0.5s</strong>
+              <span>Average scan time per student</span>
+            </div>
+            <div className="nas-cta-metric">
+              <strong>100%</strong>
+              <span>Digital. No paper needed</span>
+            </div>
+            <div className="nas-cta-metric">
+              <strong>₦0</strong>
+              <span>Hardware needed per classroom</span>
+            </div>
+          </div>
+
+          <div className="nas-cta-body">
+            <div className="nas-cta-copy">
+              <span className="nas-cta-eyebrow">
+                ZERO-HARDWARE ATTENDANCE · COMPLETE SCHOOL ERP
+              </span>
+              <h2>
+                Replace Paper Registers.
+                <br />
+                Run Your School Smarter, Simpler.
+              </h2>
+              <p>
+                Give parents real-time peace of mind and manage QR attendance, automated fees, CA
+                broadsheets, and daily proprietor reports—all without buying biometric hardware.
+              </p>
+              <span className="nas-cta-trust">
+                Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
+              </span>
+            </div>
+
+            <div className="nas-cta-actions">
+              <Link to="/neotro-schedule-visit" className="nas-cta-btn-white">
+                Schedule a Live Walkthrough <ArrowRight size={17} />
+              </Link>
+              <a
+                href="https://wa.me/2349068691062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nas-cta-btn-whatsapp"
+              >
+                <MessageSquare size={17} />
+                Chat on WhatsApp: 09068691062
+              </a>
+              <a
+                href="https://neotro-portal.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nas-cta-portal-link"
+              >
+                Explore Demo Portal <ExternalLink size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
