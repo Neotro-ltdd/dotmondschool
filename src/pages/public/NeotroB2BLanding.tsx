@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Smartphone,
@@ -17,9 +17,6 @@ import {
   GraduationCap,
   Settings,
   ArrowUpRight,
-  Play,
-  Pause,
-  RotateCcw,
 } from 'lucide-react';
 import './NeotroB2BLanding.css';
 
@@ -116,44 +113,8 @@ const FAQS = [
   },
 ];
 
-const DEMO_SCENES = [
-  { label: '1/3 · Scan Student ID', duration: 3600 },
-  { label: '2/3 · Clock-In Verified', duration: 2900 },
-  { label: '3/3 · Parent Notified', duration: 4200 },
-];
-
 export const NeotroB2BLanding: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [currentScene, setCurrentScene] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [elapsed, setElapsed] = useState(0);
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    let last = performance.now();
-    let rafId = 0;
-
-    const tick = (now: number) => {
-      const dt = now - last;
-      last = now;
-      setElapsed((prev) => {
-        const next = prev + dt;
-        if (next >= DEMO_SCENES[currentScene].duration) {
-          setCurrentScene((s) => (s + 1) % DEMO_SCENES.length);
-          return 0;
-        }
-        return next;
-      });
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [isPlaying, currentScene]);
-
-  const totalDuration = DEMO_SCENES.reduce((acc, s) => acc + s.duration, 0);
-  const elapsedBefore = DEMO_SCENES.slice(0, currentScene).reduce((acc, s) => acc + s.duration, 0);
-  const progressPct = Math.min(100, ((elapsedBefore + elapsed) / totalDuration) * 100);
 
   return (
     <div className="nas-page">
@@ -195,79 +156,65 @@ export const NeotroB2BLanding: React.FC = () => {
         </div>
       </header>
 
-      {/* 1. Split Hero + Campus Background + Video Demo */}
-      <section className="nas-split-hero">
+      {/* 1. Glassmorphic Hero Section */}
+      <section className="nas-hero-glass">
         <img
           src="/images/nas-campus-hero.jpg"
           alt="Nigerian secondary school students walking across a modern school courtyard"
-          className="nas-split-hero-bg"
+          className="nas-hero-bg"
           onError={(e) => {
             e.currentTarget.style.display = 'none';
           }}
         />
-        <div className="nas-split-hero-scrim" aria-hidden="true" />
+        <div className="nas-hero-scrim" aria-hidden="true" />
 
-        <div className="nas-container nas-split-hero-grid">
-          {/* Left: Frosted Emerald Glass Panel */}
-          <div className="nas-split-glass-panel">
-            <h1 className="nas-split-h1">The Complete Operating System for Your School.</h1>
+        <div className="nas-glass-card">
+          <h1 className="nas-glass-h1">The Complete Operating System for Your School.</h1>
 
-            <p className="nas-split-sub">
-              Manage QR attendance, automated fee collection, CA broadsheets, and daily proprietor
-              reports from any phone—no hardware required.
-            </p>
+          <p className="nas-glass-sub">
+            Manage QR attendance, automated fee collection, CA broadsheets, and daily proprietor
+            reports from any phone—no hardware required.
+          </p>
 
-            <div className="nas-split-highlights">
-              <a href="#modules" className="nas-split-highlight">
-                <span className="nas-split-highlight-icon">
-                  <GraduationCap size={18} />
-                </span>
-                <div>
-                  <strong>Attendance &amp; Portal</strong>
-                  <span>QR gate &amp; class logs</span>
-                </div>
-              </a>
-              <a href="#modules" className="nas-split-highlight">
-                <span className="nas-split-highlight-icon">
-                  <BookOpen size={18} />
-                </span>
-                <div>
-                  <strong>Academics &amp; CA</strong>
-                  <span>Broadsheets &amp; sign-off</span>
-                </div>
-              </a>
-              <a href="#modules" className="nas-split-highlight">
-                <span className="nas-split-highlight-icon">
-                  <Settings size={18} />
-                </span>
-                <div>
-                  <strong>Proprietor Reports</strong>
-                  <span>Daily &amp; weekly digests</span>
-                </div>
-              </a>
-            </div>
-
-            <div className="nas-split-ctas">
-              <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-emerald nas-btn-lg">
-                Book a Proprietor Demo <ArrowRight size={17} />
-              </Link>
-              <a
-                href="https://neotro-portal.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nas-btn nas-btn-glass-outline nas-btn-lg"
-              >
-                See Live School Portal <ArrowRight size={17} />
-              </a>
-            </div>
-
-            <p className="nas-split-trust">
-              Built for Nigerian schools · Multi-campus ready · Email &amp; App Alerts
-            </p>
+          <div className="nas-glass-tiles">
+            <a href="#modules" className="nas-glass-tile">
+              <GraduationCap size={30} />
+              <span>ATTENDANCE &amp; PORTAL</span>
+            </a>
+            <a href="#modules" className="nas-glass-tile">
+              <BookOpen size={30} />
+              <span>ACADEMICS &amp; CA</span>
+            </a>
+            <a href="#modules" className="nas-glass-tile">
+              <Settings size={30} />
+              <span>PROPRIETOR REPORTS</span>
+            </a>
           </div>
 
-          {/* Right: Generated Hero Demo Video */}
-          <div className="nas-hero-video-frame">
+          <div className="nas-glass-ctas">
+            <Link to="/neotro-schedule-visit" className="nas-btn nas-btn-primary nas-btn-lg">
+              Book a Proprietor Demo <ArrowRight size={17} />
+            </Link>
+            <a
+              href="https://neotro-portal.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nas-btn nas-btn-glass-outline nas-btn-lg"
+            >
+              See Live School Portal <ArrowUpRight size={17} />
+            </a>
+          </div>
+
+          <p className="nas-glass-trust">
+            Trusted across Nigeria · Multi-campus ready · SMS &amp; Email Alerts
+          </p>
+        </div>
+      </section>
+
+      {/* Product Demo Video */}
+      <section className="nas-video-showcase">
+        <div className="nas-container">
+          <div className="nas-video-frame-wrap">
             <video
               src="/videos/nas-hero-demo.mp4"
               autoPlay
@@ -275,7 +222,7 @@ export const NeotroB2BLanding: React.FC = () => {
               muted
               playsInline
               controls
-              className="nas-hero-video"
+              className="nas-video-player"
             />
           </div>
         </div>
